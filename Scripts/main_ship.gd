@@ -10,6 +10,7 @@ func _input(event: InputEvent) -> void:
 	if mouse_over_power and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		print("Go to gadget scene")
 	elif mouse_over_crank and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 		get_tree().change_scene_to_file("res://Scenes/crank.tscn")
 
 #Power Box Detection Stuff

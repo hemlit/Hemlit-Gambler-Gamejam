@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cjxca7gatpg86"]
+
+[ext_resource type="Texture2D" uid="uid://bjvg5h7g8d257" path="res://Art/Cursors/arrow_n.png" id="1_8qk05"]
+[ext_resource type="Script" uid="uid://cmswd6lilik8q" path="res://Scripts/crank_element.gd" id="1_krrci"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(35, 20)
+
+[node name="CrankElement" type="Node2D" unique_id=723057320]
+script = ExtResource("1_krrci")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=479183580]
+texture = ExtResource("1_8qk05")
+
+[node name="Area2D" type="Area2D" parent="Sprite2D" unique_id=1520952526]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D" unique_id=1084210988]
+position = Vector2(0.5000021, -12.000004)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="mouse_entered" from="Sprite2D/Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Sprite2D/Area2D" to="." method="_on_area_2d_mouse_exited"]

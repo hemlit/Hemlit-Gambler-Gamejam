@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c6sgh1fw1r613" path="res://Scripts/main_ship.gd" id="1_6ltwf"]
 [ext_resource type="Texture2D" uid="uid://pc35rl1783aj" path="res://Art/TempArt.png" id="1_cvls2"]
+[ext_resource type="PackedScene" uid="uid://cjxca7gatpg86" path="res://Scenes/crank_element.tscn" id="3_vtlm8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(248, 162)
@@ -30,6 +31,10 @@ debug_color = Color(0.92422616, 0.21417296, 0.444433, 0.41960785)
 position = Vector2(523, 271)
 shape = SubResource("RectangleShape2D_yf5fn")
 debug_color = Color(0.9204037, 0.21982914, 0.4526248, 0.41960785)
+
+[node name="CrankElement" parent="." unique_id=723057320 instance=ExtResource("3_vtlm8")]
+position = Vector2(88, 86)
+crank_id = "crank_ship"
 
 [connection signal="mouse_entered" from="PowerBoxDetector" to="." method="_on_power_box_detector_mouse_entered"]
 [connection signal="mouse_exited" from="PowerBoxDetector" to="." method="_on_power_box_detector_mouse_exited"]

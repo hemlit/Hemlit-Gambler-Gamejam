@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 CursorManager="*uid://c7a6iahk0rawk"
+Global="*uid://bo54i3jmux65e"
 
 [display]
 
