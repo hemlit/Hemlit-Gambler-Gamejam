@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://3euw6iw30sik"]
+
+[ext_resource type="Script" uid="uid://c6sgh1fw1r613" path="res://Scripts/main_ship.gd" id="1_6ltwf"]
+[ext_resource type="Texture2D" uid="uid://pc35rl1783aj" path="res://Art/TempArt.png" id="1_cvls2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(248, 162)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(103, 98)
+
+[node name="MainShip" type="Node2D" unique_id=138730884]
+script = ExtResource("1_6ltwf")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=408401044]
+position = Vector2(579.49994, 271)
+scale = Vector2(0.71062493, 0.61218756)
+texture = ExtResource("1_cvls2")
+
+[node name="PowerBoxDetector" type="Area2D" parent="." unique_id=1776903745]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PowerBoxDetector" unique_id=1800018245]
+position = Vector2(555, 584)
+shape = SubResource("RectangleShape2D_g4v7s")
+debug_color = Color(0.92422616, 0.21417296, 0.444433, 0.41960785)
+
+[node name="CrankDetector" type="Area2D" parent="." unique_id=1789995573]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CrankDetector" unique_id=423658114]
+position = Vector2(523, 271)
+shape = SubResource("RectangleShape2D_yf5fn")
+debug_color = Color(0.9204037, 0.21982914, 0.4526248, 0.41960785)
+
+[connection signal="mouse_entered" from="PowerBoxDetector" to="." method="_on_power_box_detector_mouse_entered"]
+[connection signal="mouse_exited" from="PowerBoxDetector" to="." method="_on_power_box_detector_mouse_exited"]
+[connection signal="mouse_entered" from="CrankDetector" to="." method="_on_crank_detector_mouse_entered"]
+[connection signal="mouse_exited" from="CrankDetector" to="." method="_on_crank_detector_mouse_exited"]

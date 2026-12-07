@@ -11,13 +11,19 @@ config_version=5
 [application]
 
 config/name="GamblersJam"
+run/main_scene="uid://iqjaml1bdled"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+CursorManager="*uid://c7a6iahk0rawk"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+mouse_cursor/custom_image="uid://27ls6euhhmbv"
 
 [physics]
 

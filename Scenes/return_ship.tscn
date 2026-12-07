@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c2fw15lv4aaav"]
+
+[ext_resource type="Script" uid="uid://dq5etb2d6gvbj" path="res://Scripts/return_ship.gd" id="1_ej3jx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(117, 90.5)
+
+[node name="ReturnShip" type="Node2D" unique_id=1560431574]
+script = ExtResource("1_ej3jx")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=556870460]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1450781664]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

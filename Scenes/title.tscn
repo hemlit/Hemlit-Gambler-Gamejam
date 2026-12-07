@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://iqjaml1bdled"]
+
+[ext_resource type="Script" uid="uid://pxuvckicoefq" path="res://Scripts/title.gd" id="1_w31pl"]
+
+[node name="Title" type="Control" unique_id=1875375677]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_w31pl")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1547236791]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16078432, 0.9411765, 0.38431373, 1)
+
+[node name="Start" type="Button" parent="." unique_id=1230249227]
+layout_mode = 0
+offset_left = 867.0
+offset_top = 126.0
+offset_right = 1075.0
+offset_bottom = 218.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "Start"
+
+[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]

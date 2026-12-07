@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://derg46mfvqfwu"]
+
+[ext_resource type="Texture2D" uid="uid://bjvg5h7g8d257" path="res://Art/Cursors/arrow_n.png" id="1_vfiox"]
+[ext_resource type="Script" uid="uid://i5s8e1sqeim2" path="res://Scripts/crank.gd" id="1_wditd"]
+[ext_resource type="PackedScene" uid="uid://c2fw15lv4aaav" path="res://Scenes/return_ship.tscn" id="3_tkptf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(20, 49.311478)
+
+[node name="Crank" type="Node2D" unique_id=2031702394]
+script = ExtResource("1_wditd")
+
+[node name="Crank" type="Sprite2D" parent="." unique_id=830941904]
+position = Vector2(568.00006, 288)
+scale = Vector2(3.421875, 2.859375)
+texture = ExtResource("1_vfiox")
+
+[node name="CrankDetector" type="Area2D" parent="Crank" unique_id=1489935333]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crank/CrankDetector" unique_id=1481825145]
+position = Vector2(0, -0.1748581)
+scale = Vector2(0.9999998, 1)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="ReturnShip" parent="." unique_id=1560431574 instance=ExtResource("3_tkptf")]
+position = Vector2(149, 245)
