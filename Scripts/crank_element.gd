@@ -43,7 +43,7 @@ func _input(event: InputEvent) -> void:
 			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
 #I can't quite figure out how to do roations better so this is what it is for now
-func _process(_delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if not cranking:
 		return
 
