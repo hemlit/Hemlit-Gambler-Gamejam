@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bj7diodtjjbg7"]
+
+[ext_resource type="Script" uid="uid://de4ilvupjxp1u" path="res://Scripts/Engine.gd" id="1_sutch"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ki88q"]
+
+[node name="Engine" type="Node3D" unique_id=1658281700]
+script = ExtResource("1_sutch")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=637738588]
+mesh = SubResource("BoxMesh_ki88q")
+
+[node name="Label" type="Label3D" parent="MeshInstance3D" unique_id=203618500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.51)
+text = "Front
+"
+
+[node name="Label2" type="Label3D" parent="MeshInstance3D" unique_id=1214076661]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.51, 0)
+text = "Top"
+
+[node name="Label3" type="Label3D" parent="MeshInstance3D" unique_id=868007697]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.51, 0)
+text = "Bottom
+"
+
+[node name="Label4" type="Label3D" parent="MeshInstance3D" unique_id=919890012]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.51, 0, 0)
+text = "Right"
+
+[node name="Label5" type="Label3D" parent="MeshInstance3D" unique_id=311590604]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.51, 0, 0)
+text = "Left
+"
+
+[node name="Label6" type="Label3D" parent="MeshInstance3D" unique_id=1508865126]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -0.51)
+text = "Back
+"
+
+[node name="FaceMarkers" type="Node3D" parent="." unique_id=1414313666]
+
+[node name="FrontFace" type="Marker3D" parent="FaceMarkers" unique_id=1931611922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+gizmo_extents = 0.16
+
+[node name="TopFace" type="Marker3D" parent="FaceMarkers" unique_id=1959435541]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1, 0)
+gizmo_extents = 0.16
+
+[node name="BottomFace" type="Marker3D" parent="FaceMarkers" unique_id=1575040286]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -1, 0)
+gizmo_extents = 0.16
+
+[node name="BackFace" type="Marker3D" parent="FaceMarkers" unique_id=1077886561]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, -1)
+gizmo_extents = 0.16
+
+[node name="RightFace" type="Marker3D" parent="FaceMarkers" unique_id=1587656878]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, 0, 0)
+gizmo_extents = 0.16
+
+[node name="LeftFace" type="Marker3D" parent="FaceMarkers" unique_id=791048804]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -1, 0, 0)
+gizmo_extents = 0.16

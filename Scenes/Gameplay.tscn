@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://56gk0lkk7vmr"]
+
+[ext_resource type="Script" uid="uid://cxxf21ukh7nue" path="res://Scripts/Gameplay.gd" id="1_r5ka5"]
+[ext_resource type="PackedScene" uid="uid://bj7diodtjjbg7" path="res://Scenes/Engine.tscn" id="1_yijg0"]
+
+[node name="Gameplay" type="Node3D" unique_id=202519321]
+script = ExtResource("1_r5ka5")
+
+[node name="Engine" parent="." unique_id=1658281700 instance=ExtResource("1_yijg0")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1533897582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4652381)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1774276037]
+transform = Transform3D(0.9771157, -0.1259005, 0.17144676, 0, 0.8060172, 0.59189206, -0.21270855, -0.578347, 0.7875721, 0, 0.8533319, 0)
