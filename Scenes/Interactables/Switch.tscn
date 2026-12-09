@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dhnrqo0kdlvfe"]
+
+[ext_resource type="PackedScene" uid="uid://dov8awyix8ob6" path="res://Art/Models/Switch.glb" id="1_fqyr3"]
+[ext_resource type="Script" uid="uid://cf1uqlnek8kep" path="res://Scripts/switch.gd" id="2_csopx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ki88q"]
+size = Vector3(0.6118164, 0.15991211, 0.25976563)
+
+[node name="Switch" unique_id=435276232 instance=ExtResource("1_fqyr3")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(958801823) index="0" unique_id=1294230669]
+bones/0/rotation = Quaternion(0, 0, 0.0027277623, 0.9999963)
+bones/0/scale = Vector3(0.99999994, 0.99999994, 1)
+
+[node name="Bone" parent="Armature/Skeleton3D" index="0" unique_id=1879692646]
+transform = Transform3D(0.99998504, -0.005455504, 0, 0.005455504, 0.99998504, 0, 0, 0, 1, 0, -0.13553034, 0)
+
+[node name="Area3D" type="Area3D" parent="." index="4" unique_id=1087473629 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("2_csopx")
+animation_player = NodePath("../AnimationPlayer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1794683930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0036621094, 0, 0)
+shape = SubResource("BoxShape3D_ki88q")
+debug_color = Color(0, 0.6745098, 0.78039217, 0.8901961)
+
+[connection signal="input_event" from="Area3D" to="Area3D" method="_on_input_event"]

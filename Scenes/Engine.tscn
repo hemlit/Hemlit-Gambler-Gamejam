@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bj7diodtjjbg7"]
 
 [ext_resource type="Script" uid="uid://de4ilvupjxp1u" path="res://Scripts/Engine.gd" id="1_sutch"]
+[ext_resource type="PackedScene" uid="uid://dhnrqo0kdlvfe" path="res://Scenes/Interactables/Switch.tscn" id="2_yaf7i"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ki88q"]
 
@@ -63,3 +64,14 @@ gizmo_extents = 0.16
 [node name="LeftFace" type="Marker3D" parent="FaceMarkers" unique_id=791048804]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -1, 0, 0)
 gizmo_extents = 0.16
+
+[node name="Faces" type="Node3D" parent="." unique_id=3888091]
+
+[node name="Switch" parent="." unique_id=435276232 instance=ExtResource("2_yaf7i")]
+transform = Transform3D(9.553427e-16, 2.1855694e-08, 0.5, 0.5, -2.1855694e-08, 0, 2.1855694e-08, 0.5, -2.1855694e-08, -0.31593397, 0.23581621, 0.50917417)
+
+[node name="Switch2" parent="." unique_id=727470405 instance=ExtResource("2_yaf7i")]
+transform = Transform3D(9.553427e-16, 2.1855694e-08, 0.5, 0.5, -2.1855694e-08, 0, 2.1855694e-08, 0.5, -2.1855694e-08, -0.026581615, 0.23581621, 0.50917417)
+
+[node name="Switch3" parent="." unique_id=1246792870 instance=ExtResource("2_yaf7i")]
+transform = Transform3D(9.553427e-16, 2.1855694e-08, 0.5, 0.5, -2.1855694e-08, 0, 2.1855694e-08, 0.5, -2.1855694e-08, 0.25980708, 0.23581621, 0.50917417)

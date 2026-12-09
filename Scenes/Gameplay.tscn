@@ -2,14 +2,30 @@
 
 [ext_resource type="Script" uid="uid://cxxf21ukh7nue" path="res://Scripts/Gameplay.gd" id="1_r5ka5"]
 [ext_resource type="PackedScene" uid="uid://bj7diodtjjbg7" path="res://Scenes/Engine.tscn" id="1_yijg0"]
+[ext_resource type="PackedScene" uid="uid://q6tvr6pofcjh" path="res://Scenes/OperatorHand.tscn" id="2_ovofm"]
+[ext_resource type="PackedScene" uid="uid://ysqt6c7161" path="res://Scenes/Ship3D.tscn" id="2_tdndw"]
 
 [node name="Gameplay" type="Node3D" unique_id=202519321]
 script = ExtResource("1_r5ka5")
 
+[node name="OperatorHand" parent="." unique_id=249315669 instance=ExtResource("2_ovofm")]
+visible = false
+position = Vector2(0, -0.97429967)
+scale = Vector2(0.05, 0.05)
+
+[node name="Ship3d" parent="." unique_id=1412214522 instance=ExtResource("2_tdndw")]
+transform = Transform3D(1.5328248, 0, -0.66250944, 0, 1.2371718, 0, 0.7900357, 0, 1.2853985, -1.2927012, -0.44350243, 1.912874)
+
 [node name="Engine" parent="." unique_id=1658281700 instance=ExtResource("1_yijg0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.14441246)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1533897582]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4652381)
+current = true
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1774276037]
 transform = Transform3D(0.9771157, -0.1259005, 0.17144676, 0, 0.8060172, 0.59189206, -0.21270855, -0.578347, 0.7875721, 0, 0.8533319, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=748867446]
+
+[node name="OperatorHand" parent="CanvasLayer" unique_id=1906607300 instance=ExtResource("2_ovofm")]
