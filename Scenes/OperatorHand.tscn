@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://q6tvr6pofcjh"]
+
+[ext_resource type="Texture2D" uid="uid://dbw32m07c311d" path="res://Art/TempOperatorHand.png" id="1_4ro86"]
+[ext_resource type="Script" uid="uid://pan034ahsyc7" path="res://Scripts/operator_hand.gd" id="1_k8udf"]
+
+[node name="OperatorHand" type="Node2D" unique_id=1906607300]
+
+[node name="Body" type="Marker2D" parent="." unique_id=23084209]
+position = Vector2(1003, 1084)
+
+[node name="HandGroup" type="Node2D" parent="." unique_id=1570242812 node_paths=PackedStringArray("body_marker")]
+script = ExtResource("1_k8udf")
+body_marker = NodePath("../Body")
+
+[node name="Sprite3D" type="Sprite2D" parent="HandGroup" unique_id=1811304772]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_4ro86")
+
+[node name="Hand" type="Marker2D" parent="HandGroup" unique_id=1234142379]
+position = Vector2(0, -566)
