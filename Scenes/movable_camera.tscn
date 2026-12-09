@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://4x0p03a3xn1a"]
+
+[sub_resource type="GDScript" id="GDScript_131c2"]
+script/source = "extends Node2D
+
+@export var drift := Vector2(40.0, 24.0)
+@export var smooth := 6.0
+@export var zoom_amount := 0.0 # e.g. 0.05 for a slight zoom near edges
+
+@onready var cam: Camera2D = get_viewport().get_camera_2d()
+@onready var base_offset := cam.offset if cam else Vector2.ZERO
+@onready var base_zoom := cam.zoom if cam else Vector2.ONE
+
+func _ready() -> void:
+	if cam == null:
+		cam = Camera2D.new()
+		cam.enabled = true
+		add_child(cam)
+		cam.global_position = get_viewport().get_visible_rect().size * 0.5
+		base_offset = cam.offset
+		base_zoom = cam.zoom
+
+func _process(delta: float) -> void:
+	if cam == null:
+		return
+
+	var size := get_viewport().get_visible_rect().size
+	if size.x <= 0.0 or size.y <= 0.0:
+		return
+
+	var mouse := get_viewport().get_mouse_position()
+	# Map cursor from [-1, 1] across the screen
+	var factor := Vector2(
+		clampf((mouse.x / size.x) * 2.0 - 1.0, -1.0, 1.0),
+		clampf((mouse.y / size.y) * 2.0 - 1.0, -1.0, 1.0)
+	)
+
+	var weight := 1.0 - exp(-smooth * delta)
+	cam.offset = cam.offset.lerp(base_offset + factor * drift, weight)
+
+	if zoom_amount != 0.0:
+		var edge := maxf(absf(factor.x), absf(factor.y))
+		cam.zoom = cam.zoom.lerp(base_zoom * (1.0 + zoom_amount * edge), weight)
+"
+
+[node name="Movable Camera" type="Node2D" unique_id=1594420790]
+script = SubResource("GDScript_131c2")

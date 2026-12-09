@@ -1,3 +1,31 @@
 extends Node
 
 var cranks: Dictionary = {}
+
+signal timer_finished
+
+@export var default_time := 10.0
+
+@onready var time_left := default_time
+var running := false
+
+func _process(delta: float) -> void:
+	if not running:
+		return
+
+	time_left = maxf(time_left - delta, 0.0)
+	if time_left == 0.0:
+		running = false
+		timer_finished.emit()
+
+func start_timer(seconds := -1.0) -> void:
+	if seconds >= 0.0:
+		time_left = seconds
+	elif time_left <= 0.0:
+		time_left = default_time
+	running = true
+
+func stop_timer(reset := false) -> void:
+	running = false
+	if reset:
+		time_left = default_time

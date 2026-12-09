@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cypwgs2bbfdve"]
+
+[ext_resource type="Script" uid="uid://dhc6xwmqnhfpo" path="res://Scripts/timer_test.gd" id="1_3dnj3"]
+
+[node name="timer_test" type="Label" unique_id=609145992]
+anchors_preset = -1
+anchor_right = 0.035
+anchor_bottom = 0.035
+offset_right = -0.3199997
+offset_bottom = 0.3199997
+text = "test"
+script = ExtResource("1_3dnj3")

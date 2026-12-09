@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://uhdqo00lmgia"]
+
+[ext_resource type="Script" uid="uid://dhnh0w3fhym3i" path="res://Scenes/timer_button.gd" id="1_5qwf7"]
+
+[node name="TimerButton" type="Button" unique_id=441942714]
+offset_right = 136.0
+offset_bottom = 43.0
+text = "timer start"
+script = ExtResource("1_5qwf7")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

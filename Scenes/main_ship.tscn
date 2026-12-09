@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://c6sgh1fw1r613" path="res://Scripts/main_ship.gd" id="1_6ltwf"]
 [ext_resource type="Texture2D" uid="uid://pc35rl1783aj" path="res://Art/TempArt.png" id="1_cvls2"]
 [ext_resource type="PackedScene" uid="uid://cjxca7gatpg86" path="res://Scenes/crank_element.tscn" id="3_vtlm8"]
+[ext_resource type="PackedScene" uid="uid://4x0p03a3xn1a" path="res://Scenes/movable_camera.tscn" id="4_dgnva"]
+[ext_resource type="PackedScene" uid="uid://cypwgs2bbfdve" path="res://Scenes/timer_test.tscn" id="5_gb7ky"]
+[ext_resource type="PackedScene" uid="uid://uhdqo00lmgia" path="res://Scenes/timer_button.tscn" id="6_jeela"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(248, 162)
@@ -35,6 +38,23 @@ debug_color = Color(0.9204037, 0.21982914, 0.4526248, 0.41960785)
 [node name="CrankElement" parent="." unique_id=723057320 instance=ExtResource("3_vtlm8")]
 position = Vector2(88, 86)
 crank_id = "crank_ship"
+
+[node name="Movable Camera" parent="." unique_id=1594420790 instance=ExtResource("4_dgnva")]
+
+[node name="timer_test" parent="." unique_id=609145992 instance=ExtResource("5_gb7ky")]
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 731.0
+offset_top = 461.0
+offset_right = 985.0
+offset_bottom = 578.0
+theme_override_font_sizes/font_size = 40
+
+[node name="TimerButton" parent="." unique_id=441942714 instance=ExtResource("6_jeela")]
+offset_left = 53.0
+offset_top = 249.0
+offset_right = 189.0
+offset_bottom = 292.0
 
 [connection signal="mouse_entered" from="PowerBoxDetector" to="." method="_on_power_box_detector_mouse_entered"]
 [connection signal="mouse_exited" from="PowerBoxDetector" to="." method="_on_power_box_detector_mouse_exited"]
