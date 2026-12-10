@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://6e8aiv1pyl52"]
+
+[ext_resource type="PackedScene" uid="uid://behspprtxtcsu" path="res://Scenes/CubeFaces/Plinko.tscn" id="1_547qa"]
+[ext_resource type="Script" uid="uid://dogbxvp7vljcf" path="res://Scenes/CubeFaces/plinko_face.gd" id="1_hd782"]
+[ext_resource type="PackedScene" uid="uid://cx4rmn5kasriq" path="res://Scenes/Interactables/Button.tscn" id="2_bnyel"]
+
+[node name="PlinkoFace" type="Node3D" unique_id=1725515946]
+script = ExtResource("1_hd782")
+
+[node name="Button" parent="." unique_id=817920682 instance=ExtResource("2_bnyel")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.17832117, 0)
+action_type = &"interact"
+
+[node name="Plinko" parent="." unique_id=868746903 instance=ExtResource("1_547qa")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+
+[connection signal="interacted" from="Button" to="." method="_on_button_interacted"]

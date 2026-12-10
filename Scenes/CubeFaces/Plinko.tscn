@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://behspprtxtcsu"]
+
+[ext_resource type="PackedScene" uid="uid://mmo445n63jl6" path="res://Scenes/CubeFaces/Simulations/PlinkoSimulation.tscn" id="1_1wkxb"]
+[ext_resource type="Script" uid="uid://befq3wf2h4lfh" path="res://Scenes/CubeFaces/plinko.gd" id="1_udn5b"]
+[ext_resource type="Script" uid="uid://vdhjqfbrw8f7" path="res://Scenes/CubeFaces/plinko_simulator_listener.gd" id="2_yu5kj"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_ki88q"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tscdk"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_yu5kj"]
+size = Vector3(3, 0.5, 1)
+
+[node name="Plinko" type="Node3D" unique_id=868746903]
+script = ExtResource("1_udn5b")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1119675709]
+own_world_3d = true
+
+[node name="Simulator" parent="SubViewport" unique_id=1885519607 instance=ExtResource("1_1wkxb")]
+
+[node name="FaceSimulatorListener" type="Node3D" parent="." unique_id=1773723525]
+script = ExtResource("2_yu5kj")
+
+[node name="Ball" type="MeshInstance3D" parent="FaceSimulatorListener" unique_id=1461652537]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("SphereMesh_ki88q")
+
+[node name="Map" type="Node3D" parent="." unique_id=112921864]
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Map" unique_id=2053234976]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 0.214, 1.054, -0.101)
+mesh = SubResource("CylinderMesh_tscdk")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Map" unique_id=1593143571]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, -0.21383081, 1.0540903, -0.101)
+mesh = SubResource("CylinderMesh_tscdk")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Map" unique_id=1163189371]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 0, 2.0475729, -0.101)
+mesh = SubResource("CylinderMesh_tscdk")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Map" unique_id=1073163075]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 0, 1.5625879, -0.101)
+mesh = SubResource("CylinderMesh_tscdk")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Map" unique_id=969514887]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 0, 0.5, -0.101)
+mesh = SubResource("CylinderMesh_tscdk")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Map" unique_id=1748760110]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 0.422, 0.658, -0.101)
+mesh = SubResource("CylinderMesh_tscdk")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Map" unique_id=824137621]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, -0.42205322, 0.65791154, -0.101)
+mesh = SubResource("CylinderMesh_tscdk")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Map" unique_id=2058792899]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 0.448, 1.881, -0.101)
+mesh = SubResource("CylinderMesh_tscdk")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="Map" unique_id=898125619]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 0.44802684, 1.4875321, -0.101)
+mesh = SubResource("CylinderMesh_tscdk")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="Map" unique_id=160868247]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, -0.7391919, 1.1394732, -0.101)
+mesh = SubResource("CylinderMesh_tscdk")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="Map" unique_id=415133132]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, -0.448, 1.488, -0.101)
+mesh = SubResource("CylinderMesh_tscdk")
+
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="Map" unique_id=1020196693]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, -0.448, 1.8806047, -0.101)
+mesh = SubResource("CylinderMesh_tscdk")
+
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="Map" unique_id=1805161700]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, -0.7391919, 2.2571929, -0.101)
+mesh = SubResource("CylinderMesh_tscdk")
+
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="Map" unique_id=943572627]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 0.739, 1.139, -0.101)
+mesh = SubResource("CylinderMesh_tscdk")
+
+[node name="MeshInstance3D18" type="MeshInstance3D" parent="Map" unique_id=2034701679]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 0.739, 2.257, -0.101)
+mesh = SubResource("CylinderMesh_tscdk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map" unique_id=1050939624]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("BoxMesh_yu5kj")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Map" unique_id=146923209]
+transform = Transform3D(0.1638304, 0.11471528, 0, -0.11471528, 0.1638304, 0, 0, 0, 0.2, -0.5181712, 0.16347608, 0)
+mesh = SubResource("BoxMesh_yu5kj")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Map" unique_id=1774928954]
+transform = Transform3D(0.1638304, -0.11471528, 0, 0.11471528, 0.1638304, 0, 0, 0, 0.2, 0.518, 0.163, 0)
+mesh = SubResource("BoxMesh_yu5kj")
+
+[connection signal="simulated" from="SubViewport/Simulator" to="FaceSimulatorListener" method="_on_simulator_simulated"]

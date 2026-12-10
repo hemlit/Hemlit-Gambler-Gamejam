@@ -5,6 +5,26 @@ extends Node3D
 
 var target_rotation: Vector3 = Vector3(0, 0, 0)
 var is_rotating: bool = false
+var current_face_orientation: FaceOrientation = FaceOrientation.FRONT
+
+
+enum FaceOrientation {
+	FRONT,
+	BACK,
+	RIGHT,
+	LEFT,
+	TOP,
+	BOTTOM
+}
+
+var orientation_mappings = {
+	"FrontFace": FaceOrientation.FRONT,
+	"BackFace": FaceOrientation.BACK,
+	"RightFace": FaceOrientation.RIGHT,
+	"LeftFace": FaceOrientation.LEFT,
+	"TopFace": FaceOrientation.TOP,
+	"BottomFace": FaceOrientation.BOTTOM
+}
 
 
 func _process(delta: float) -> void:
@@ -24,7 +44,9 @@ func match_and_fix_orientation_to(point_in_space: Vector3) -> void:
 			closest_distance = marker_distance
 			closest_marker = marker
 			
+			
 	target_rotation = closest_marker.rotation
+	current_face_orientation = orientation_mappings[closest_marker.name]
 
 
 func set_handle_rotation_from_outside(value: bool) -> void:
@@ -34,3 +56,4 @@ func set_handle_rotation_from_outside(value: bool) -> void:
 func rotate_engine(h: float, v: float) -> void:
 	rotate_x(v)
 	rotate_y(h)
+	

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c3idwy24sr4lx"]
+
+[ext_resource type="Script" uid="uid://cqjiy4kids57c" path="res://Scenes/Interactables/slider.gd" id="1_8htxe"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ki88q"]
+size = Vector3(1, 0.33, 0.66)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mofsa"]
+albedo_color = Color(0.9998042, 0.7048648, 0.5679627, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ki88q"]
+size = Vector3(1.1, 0.391, 0.88)
+
+[node name="Slider" type="Node3D" unique_id=1922829908]
+script = ExtResource("1_8htxe")
+
+[node name="SliderPositionMarker" type="Marker3D" parent="." unique_id=1699380179]
+
+[node name="BlockModel" type="Node3D" parent="SliderPositionMarker" unique_id=681630977]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SliderPositionMarker/BlockModel" unique_id=1445384991]
+mesh = SubResource("BoxMesh_ki88q")
+surface_material_override/0 = SubResource("StandardMaterial3D_mofsa")
+
+[node name="Knob" type="Area3D" parent="SliderPositionMarker/BlockModel" unique_id=1475079049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10117325, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SliderPositionMarker/BlockModel/Knob" unique_id=1995494501]
+shape = SubResource("BoxShape3D_ki88q")
+
+[connection signal="input_event" from="SliderPositionMarker/BlockModel/Knob" to="." method="_on_knob_input_event"]

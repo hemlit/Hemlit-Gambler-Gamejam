@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dfusers7pgwe3"]
+
+[ext_resource type="Script" uid="uid://dq1qjmobrtkh3" path="res://Scenes/CubeFaces/Simulations/ball.gd" id="1_8ap54"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_x3p5a"]
+bounce = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ki88q"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_rdakq"]
+
+[node name="Ball" type="RigidBody3D" unique_id=186778011]
+physics_material_override = SubResource("PhysicsMaterial_x3p5a")
+gravity_scale = 0.5
+script = ExtResource("1_8ap54")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=738252227]
+transform = Transform3D(0.18, 0, 0, 0, 0.18, 0, 0, 0, 0.18, 0, 0, 0)
+shape = SubResource("SphereShape3D_ki88q")
+
+[node name="Ball" type="MeshInstance3D" parent="." unique_id=1889383121]
+transform = Transform3D(0.18, 0, 0, 0, 0.18, 0, 0, 0, 0.18, 0, 0, 0)
+mesh = SubResource("SphereMesh_rdakq")

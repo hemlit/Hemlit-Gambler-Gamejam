@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cx4rmn5kasriq"]
+
+[ext_resource type="Script" uid="uid://b4loq4xnqi8pu" path="res://Scenes/Interactables/button.gd" id="1_p06tn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uj4k4"]
+size = Vector3(0.2, 0.1, 0.2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ki88q"]
+
+[node name="Button" type="Area3D" unique_id=817920682]
+script = ExtResource("1_p06tn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=962421294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012338042, 0)
+shape = SubResource("BoxShape3D_uj4k4")
+
+[node name="TempButtonModel" type="MeshInstance3D" parent="." unique_id=303808097]
+transform = Transform3D(0.2, 0, 0, 0, 0.022, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("CylinderMesh_ki88q")

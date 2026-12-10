@@ -1,7 +1,12 @@
 [gd_scene format=3 uid="uid://bj7diodtjjbg7"]
 
 [ext_resource type="Script" uid="uid://de4ilvupjxp1u" path="res://Scripts/Engine.gd" id="1_sutch"]
-[ext_resource type="PackedScene" uid="uid://dhnrqo0kdlvfe" path="res://Scenes/Interactables/Switch.tscn" id="2_yaf7i"]
+[ext_resource type="PackedScene" uid="uid://6e8aiv1pyl52" path="res://Scenes/CubeFaces/PlinkoFace.tscn" id="2_yaf7i"]
+[ext_resource type="PackedScene" uid="uid://bbrq1lcbvp4lc" path="res://Scenes/CubeFaces/PowerFace.tscn" id="3_3vv58"]
+[ext_resource type="PackedScene" uid="uid://gpblykb3drdh" path="res://Scenes/Interactables/Led.tscn" id="4_4dnpw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4dnpw"]
+albedo_color = Color(0.87206584, 0.8343106, 0.6638617, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ki88q"]
 
@@ -9,33 +14,40 @@
 script = ExtResource("1_sutch")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=637738588]
+material_override = SubResource("StandardMaterial3D_4dnpw")
 mesh = SubResource("BoxMesh_ki88q")
 
 [node name="Label" type="Label3D" parent="MeshInstance3D" unique_id=203618500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.51)
+visible = false
 text = "Front
 "
 
 [node name="Label2" type="Label3D" parent="MeshInstance3D" unique_id=1214076661]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.51, 0)
+visible = false
 text = "Top"
 
 [node name="Label3" type="Label3D" parent="MeshInstance3D" unique_id=868007697]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.51, 0)
+visible = false
 text = "Bottom
 "
 
 [node name="Label4" type="Label3D" parent="MeshInstance3D" unique_id=919890012]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.51, 0, 0)
+visible = false
 text = "Right"
 
 [node name="Label5" type="Label3D" parent="MeshInstance3D" unique_id=311590604]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.51, 0, 0)
+visible = false
 text = "Left
 "
 
 [node name="Label6" type="Label3D" parent="MeshInstance3D" unique_id=1508865126]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -0.51)
+visible = false
 text = "Back
 "
 
@@ -67,11 +79,12 @@ gizmo_extents = 0.16
 
 [node name="Faces" type="Node3D" parent="." unique_id=3888091]
 
-[node name="Switch" parent="." unique_id=435276232 instance=ExtResource("2_yaf7i")]
-transform = Transform3D(9.553427e-16, 2.1855694e-08, 0.5, 0.5, -2.1855694e-08, 0, 2.1855694e-08, 0.5, -2.1855694e-08, -0.31593397, 0.23581621, 0.50917417)
+[node name="PlinkoFace" parent="." unique_id=1725515946 node_paths=PackedStringArray("led") instance=ExtResource("2_yaf7i")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.512034, -0.14555106, 0.24441504)
+led = NodePath("Led")
 
-[node name="Switch2" parent="." unique_id=727470405 instance=ExtResource("2_yaf7i")]
-transform = Transform3D(9.553427e-16, 2.1855694e-08, 0.5, 0.5, -2.1855694e-08, 0, 2.1855694e-08, 0.5, -2.1855694e-08, -0.026581615, 0.23581621, 0.50917417)
+[node name="Led" parent="PlinkoFace" unique_id=141096851 instance=ExtResource("4_4dnpw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26059386, 0.4944082, -0.83750045)
 
-[node name="Switch3" parent="." unique_id=1246792870 instance=ExtResource("2_yaf7i")]
-transform = Transform3D(9.553427e-16, 2.1855694e-08, 0.5, 0.5, -2.1855694e-08, 0, 2.1855694e-08, 0.5, -2.1855694e-08, 0.25980708, 0.23581621, 0.50917417)
+[node name="PowerFace" parent="." unique_id=1620911757 instance=ExtResource("3_3vv58")]
+transform = Transform3D(1.509958e-08, -0.2, 8.742278e-09, 0, -8.742278e-09, -0.2, 0.2, 1.509958e-08, -6.6002364e-16, -0.50456727, 0.1841986, 0.0059836805)

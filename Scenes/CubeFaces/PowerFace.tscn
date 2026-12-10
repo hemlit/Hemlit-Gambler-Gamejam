@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bbrq1lcbvp4lc"]
+
+[ext_resource type="Script" uid="uid://f1pyu442gnsn" path="res://Scenes/CubeFaces/power_face.gd" id="1_sfxew"]
+[ext_resource type="PackedScene" uid="uid://c3idwy24sr4lx" path="res://Scenes/Interactables/Slider.tscn" id="2_i5im8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_do70t"]
+albedo_color = Color(1, 0.5294118, 0, 1)
+emission_enabled = true
+emission = Color(0.89, 0.45389998, 0.017799983, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ki88q"]
+size = Vector2(2, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sfxew"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mjbke"]
+size = Vector2(0.05, 0.5)
+
+[node name="PowerFace" type="Node3D" unique_id=1620911757]
+script = ExtResource("1_sfxew")
+
+[node name="Screen" type="MeshInstance3D" parent="." unique_id=618536536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.33540264)
+material_override = SubResource("StandardMaterial3D_do70t")
+mesh = SubResource("PlaneMesh_ki88q")
+
+[node name="Hand" type="Node3D" parent="." unique_id=807967241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.024926066, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Hand" unique_id=123732911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.22661036)
+material_override = SubResource("StandardMaterial3D_sfxew")
+mesh = SubResource("PlaneMesh_mjbke")
+
+[node name="Slider" parent="." unique_id=1922829908 instance=ExtResource("2_i5im8")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.13732503, 0, 0.50586426)
+
+[connection signal="knob_recalculated" from="Slider" to="." method="_on_slider_knob_recalculated"]

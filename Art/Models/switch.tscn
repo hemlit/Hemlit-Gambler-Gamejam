@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://0g6pm13dxc6i"]
+
+[ext_resource type="PackedScene" uid="uid://cump8pjol782t" path="res://Art/Models/Switch.glb" id="1_lty0j"]
+
+[node name="Switch" unique_id=858438984 instance=ExtResource("1_lty0j")]

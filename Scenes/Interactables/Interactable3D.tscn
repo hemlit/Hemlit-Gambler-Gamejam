@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://in7u4vupau8r"]
+
+[ext_resource type="Script" uid="uid://17t6xmh7ew4e" path="res://Scenes/Interactables/interactable_3d.gd" id="1_2nfsl"]
+
+[node name="Interactable3D" type="Area3D" unique_id=387540768]
+script = ExtResource("1_2nfsl")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

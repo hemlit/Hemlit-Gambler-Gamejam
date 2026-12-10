@@ -1,0 +1,256 @@
+[gd_scene format=3 uid="uid://mmo445n63jl6"]
+
+[ext_resource type="Script" uid="uid://c6yjn04h6a0py" path="res://Scenes/CubeFaces/Simulations/plinko_simulation.gd" id="1_x3p5a"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ki88q"]
+size = Vector3(3, 0.5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mjbke"]
+size = Vector3(3, 0.5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ki88q"]
+size = Vector3(1.4768066, 3.0584717, 0.05493164)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x3p5a"]
+size = Vector3(0.015625, 3.0584717, 0.24414063)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mjbke"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ki88q"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uj4k4"]
+size = Vector3(0.5114746, 0.05078125, 0.14941406)
+
+[node name="Node3D" type="Node3D" unique_id=1885519607]
+script = ExtResource("1_x3p5a")
+
+[node name="Spawner" type="Marker3D" parent="." unique_id=676812619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8874812, 0)
+
+[node name="Map" type="Node3D" parent="." unique_id=1415420774]
+
+[node name="Floor" type="StaticBody3D" parent="Map" unique_id=1505972269]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Floor" unique_id=172776168]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("BoxMesh_ki88q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Floor" unique_id=658925171]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("BoxShape3D_mjbke")
+
+[node name="Floor2" type="StaticBody3D" parent="Map" unique_id=1798328560]
+transform = Transform3D(0.819152, 0.5735764, 0, -0.5735764, 0.819152, 0, 0, 0, 1, -0.5181712, 0.16347608, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Floor2" unique_id=276679666]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("BoxMesh_ki88q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Floor2" unique_id=365722517]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("BoxShape3D_mjbke")
+
+[node name="Floor3" type="StaticBody3D" parent="Map" unique_id=396099533]
+transform = Transform3D(0.819152, -0.5735764, 0, 0.5735764, 0.819152, 0, 0, 0, 1, 0.518, 0.163, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Floor3" unique_id=576071935]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("BoxMesh_ki88q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Floor3" unique_id=2141701546]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("BoxShape3D_mjbke")
+
+[node name="ContainerWalls" type="StaticBody3D" parent="Map" unique_id=1750477858]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/ContainerWalls" unique_id=1152311497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5634155, 0.12854004)
+shape = SubResource("BoxShape3D_ki88q")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Map/ContainerWalls" unique_id=1344415787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74549264, 1.563, 0)
+shape = SubResource("BoxShape3D_x3p5a")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Map/ContainerWalls" unique_id=1250372178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7562815, 1.563, 0)
+shape = SubResource("BoxShape3D_x3p5a")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Map/ContainerWalls" unique_id=540677934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5634155, -0.1263076)
+shape = SubResource("BoxShape3D_ki88q")
+
+[node name="Pins" type="Node3D" parent="Map" unique_id=705044752]
+
+[node name="Pin" type="StaticBody3D" parent="Map/Pins" unique_id=1434428140]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.5, -0.101)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Pins/Pin" unique_id=792653748]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Pins/Pin" unique_id=539900012]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("CylinderShape3D_ki88q")
+
+[node name="Pin6" type="StaticBody3D" parent="Map/Pins" unique_id=666759589]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.5625879, -0.101)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Pins/Pin6" unique_id=136174761]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Pins/Pin6" unique_id=1685098115]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("CylinderShape3D_ki88q")
+
+[node name="Pin11" type="StaticBody3D" parent="Map/Pins" unique_id=1354018573]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2.0475729, -0.101)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Pins/Pin11" unique_id=1794719596]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Pins/Pin11" unique_id=2088442361]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("CylinderShape3D_ki88q")
+
+[node name="Pin4" type="StaticBody3D" parent="Map/Pins" unique_id=1048186441]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.21383081, 1.0540903, -0.101)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Pins/Pin4" unique_id=9566553]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Pins/Pin4" unique_id=1510621935]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("CylinderShape3D_ki88q")
+
+[node name="Pin5" type="StaticBody3D" parent="Map/Pins" unique_id=559061250]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.214, 1.054, -0.101)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Pins/Pin5" unique_id=714779655]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Pins/Pin5" unique_id=1960993143]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("CylinderShape3D_ki88q")
+
+[node name="Pin2" type="StaticBody3D" parent="Map/Pins" unique_id=810633820]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.42205322, 0.65791154, -0.101)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Pins/Pin2" unique_id=2128380028]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Pins/Pin2" unique_id=159316885]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("CylinderShape3D_ki88q")
+
+[node name="Pin3" type="StaticBody3D" parent="Map/Pins" unique_id=1539794457]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.422, 0.658, -0.101)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Pins/Pin3" unique_id=762782795]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Pins/Pin3" unique_id=1547843493]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("CylinderShape3D_ki88q")
+
+[node name="Pin7" type="StaticBody3D" parent="Map/Pins" unique_id=500084955]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.448, 1.8806047, -0.101)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Pins/Pin7" unique_id=794156807]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Pins/Pin7" unique_id=902185290]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("CylinderShape3D_ki88q")
+
+[node name="Pin8" type="StaticBody3D" parent="Map/Pins" unique_id=474226723]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.448, 1.881, -0.101)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Pins/Pin8" unique_id=843255938]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Pins/Pin8" unique_id=161624205]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("CylinderShape3D_ki88q")
+
+[node name="Pin9" type="StaticBody3D" parent="Map/Pins" unique_id=1431901994]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.44802684, 1.4875321, -0.101)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Pins/Pin9" unique_id=1291683490]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Pins/Pin9" unique_id=924157108]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("CylinderShape3D_ki88q")
+
+[node name="Pin10" type="StaticBody3D" parent="Map/Pins" unique_id=92600927]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.448, 1.488, -0.101)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Pins/Pin10" unique_id=400997812]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Pins/Pin10" unique_id=172388045]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("CylinderShape3D_ki88q")
+
+[node name="Pin12" type="StaticBody3D" parent="Map/Pins" unique_id=1144470125]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.7391919, 1.1394732, -0.101)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Pins/Pin12" unique_id=1333176363]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Pins/Pin12" unique_id=1379678019]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("CylinderShape3D_ki88q")
+
+[node name="Pin15" type="StaticBody3D" parent="Map/Pins" unique_id=321779028]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.739, 1.139, -0.101)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Pins/Pin15" unique_id=1318529712]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Pins/Pin15" unique_id=2097834128]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("CylinderShape3D_ki88q")
+
+[node name="Pin13" type="StaticBody3D" parent="Map/Pins" unique_id=1579596387]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.7391919, 2.2571929, -0.101)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Pins/Pin13" unique_id=2088054911]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Pins/Pin13" unique_id=1540626063]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("CylinderShape3D_ki88q")
+
+[node name="Pin14" type="StaticBody3D" parent="Map/Pins" unique_id=35685187]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.739, 2.257, -0.101)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Pins/Pin14" unique_id=1023449698]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Pins/Pin14" unique_id=1302919349]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("CylinderShape3D_ki88q")
+
+[node name="WinZone" type="Area3D" parent="." unique_id=1118644897]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WinZone" unique_id=1889937920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09006423, 0)
+shape = SubResource("BoxShape3D_uj4k4")
+debug_color = Color(0.9904402, 0, 0.28401425, 0.41960785)
+
+[connection signal="body_entered" from="WinZone" to="." method="_on_win_zone_body_entered"]
