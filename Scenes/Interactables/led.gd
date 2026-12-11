@@ -1,7 +1,6 @@
 class_name Led
 extends Node3D
 
-@onready var light = $OmniLight3D
 @onready var model = $CSGSphere3D
 
 var is_on_state = true

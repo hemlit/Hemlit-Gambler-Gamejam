@@ -1,7 +1,9 @@
 extends Node3D
 
 @onready var markers = $FaceMarkers.get_children() as Array[Marker3D]
+@onready var faces_collection = $Faces.get_children()
 
+var game_manager: GameManager
 
 var target_rotation: Vector3 = Vector3(0, 0, 0)
 var is_rotating: bool = false
@@ -26,6 +28,14 @@ var orientation_mappings = {
 	"BottomFace": FaceOrientation.BOTTOM
 }
 
+
+func initialize(gm: GameManager) -> void:
+	game_manager = gm
+
+func _ready() -> void:
+	for face in faces_collection:
+		face.initialize(game_manager)
+	
 
 func _process(delta: float) -> void:
 	if is_rotating:

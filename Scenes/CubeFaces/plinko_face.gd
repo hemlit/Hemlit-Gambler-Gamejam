@@ -1,4 +1,4 @@
-extends Node3D
+extends Face
 
 @export var led: Led
 var is_solved_flag = true

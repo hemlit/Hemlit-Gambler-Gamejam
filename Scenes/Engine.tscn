@@ -4,11 +4,14 @@
 [ext_resource type="PackedScene" uid="uid://6e8aiv1pyl52" path="res://Scenes/CubeFaces/PlinkoFace.tscn" id="2_yaf7i"]
 [ext_resource type="PackedScene" uid="uid://bbrq1lcbvp4lc" path="res://Scenes/CubeFaces/PowerFace.tscn" id="3_3vv58"]
 [ext_resource type="PackedScene" uid="uid://gpblykb3drdh" path="res://Scenes/Interactables/Led.tscn" id="4_4dnpw"]
+[ext_resource type="PackedScene" uid="uid://w3y6tub2tmcb" path="res://Scenes/CubeFaces/CrankFace.tscn" id="5_2xonk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4dnpw"]
 albedo_color = Color(0.87206584, 0.8343106, 0.6638617, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ki88q"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ki88q"]
 
 [node name="Engine" type="Node3D" unique_id=1658281700]
 script = ExtResource("1_sutch")
@@ -79,12 +82,22 @@ gizmo_extents = 0.16
 
 [node name="Faces" type="Node3D" parent="." unique_id=3888091]
 
-[node name="PlinkoFace" parent="." unique_id=1725515946 node_paths=PackedStringArray("led") instance=ExtResource("2_yaf7i")]
+[node name="PlinkoFace" parent="Faces" unique_id=1725515946 node_paths=PackedStringArray("led") instance=ExtResource("2_yaf7i")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.512034, -0.14555106, 0.24441504)
 led = NodePath("Led")
 
-[node name="Led" parent="PlinkoFace" unique_id=141096851 instance=ExtResource("4_4dnpw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26059386, 0.4944082, -0.83750045)
+[node name="Led" parent="Faces/PlinkoFace" unique_id=141096851 instance=ExtResource("4_4dnpw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2804372, 0.4944082, -0.83750045)
 
-[node name="PowerFace" parent="." unique_id=1620911757 instance=ExtResource("3_3vv58")]
+[node name="PowerFace" parent="Faces" unique_id=1620911757 instance=ExtResource("3_3vv58")]
 transform = Transform3D(1.509958e-08, -0.2, 8.742278e-09, 0, -8.742278e-09, -0.2, 0.2, 1.509958e-08, -6.6002364e-16, -0.50456727, 0.1841986, 0.0059836805)
+visible = false
+
+[node name="CrankFace" parent="Faces" unique_id=1085949793 instance=ExtResource("5_2xonk")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.32145536, -0.0634121, 0.5524671)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=820895115]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1707938218]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, 0, 0)
+shape = SubResource("BoxShape3D_ki88q")

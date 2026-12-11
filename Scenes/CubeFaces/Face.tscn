@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dhhkackdenjon"]
+
+[ext_resource type="Script" uid="uid://bccjlnxbvivm4" path="res://Scenes/CubeFaces/face.gd" id="1_83sif"]
+
+[node name="Face" type="Node3D" unique_id=1691544374]
+script = ExtResource("1_83sif")

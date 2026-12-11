@@ -1,4 +1,4 @@
-extends Node3D
+extends Face
 
 
 @onready var hand: Node3D = $Hand

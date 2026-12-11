@@ -7,6 +7,7 @@ const GameplayScene = preload("res://Scenes/Gameplay.tscn")
 
 
 var current_game_state = GameState.PLAYING
+var score: float = 0.0
 
 
 enum GameState {
@@ -17,21 +18,10 @@ enum GameState {
 
 
 func _ready() -> void:
-	
-	pass
 	if current_game_state == GameState.PLAYING:
 		var gameplay_scn_instance = GameplayScene.instantiate()
+		gameplay_scn_instance.initialize(self)
 		add_child(gameplay_scn_instance)
-
-
-func _process(delta: float) -> void:
-	pass
-	
-
-func _input(event: InputEvent) -> void:
-	#get_viewport().set_input_as_handled()
-	pass
-
 
 func request_pause() -> void:
 	assert(false, "Not Implemented")

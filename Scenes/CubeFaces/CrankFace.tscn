@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://w3y6tub2tmcb"]
+
+[ext_resource type="Script" uid="uid://cvpnexvrq3540" path="res://Scenes/CubeFaces/crank_face.gd" id="1_1e50o"]
+[ext_resource type="Script" uid="uid://dm7w073683k4g" path="res://Scenes/CubeFaces/crank.gd" id="1_3sl1e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ki88q"]
+size = Vector3(0.37304688, 0.39648438, 1.2556152)
+
+[node name="CrankFace" type="Node3D" unique_id=1085949793]
+script = ExtResource("1_1e50o")
+
+[node name="Crank" type="Node3D" parent="." unique_id=1202741448]
+transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 0, 0)
+script = ExtResource("1_3sl1e")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Crank" unique_id=1571423114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4063115)
+size = Vector3(0.25683594, 0.26464844, 1)
+
+[node name="Area3D" type="Area3D" parent="Crank" unique_id=1076285059]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crank/Area3D" unique_id=351272181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4613037)
+shape = SubResource("BoxShape3D_ki88q")
+
+[connection signal="input_event" from="Crank/Area3D" to="Crank" method="_on_area_3d_input_event"]
