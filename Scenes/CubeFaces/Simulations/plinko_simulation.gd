@@ -5,9 +5,6 @@ const ball_tscn = preload("res://Scenes/CubeFaces/Simulations/Ball.tscn")
 
 var ball_instance: Node
 
-func _ready() -> void:
-	simulate()
-
 signal simulated(nodes: Dictionary)
 signal reached
 

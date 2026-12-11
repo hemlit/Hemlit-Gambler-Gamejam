@@ -11,4 +11,4 @@ func _process(_delta: float) -> void:
 		var hand_angle = mouse_pos - body_marker.global_position
 		global_rotation = hand_angle.angle() + PI / 2
 		global_position = mouse_pos - hand_marker.position.rotated(global_rotation)
-		
+	

@@ -33,7 +33,10 @@ window/max_fps=120
 folder_colors={
 "res://Scenes/CubeFaces/": "orange",
 "res://Scenes/GameManager/": "red",
-"res://Scenes/Interactables/": "yellow"
+"res://Scenes/Interactables/": "yellow",
+"res://Scenes/Intro/": "green",
+"res://Scenes/Menu/": "green",
+"res://Scenes/Outro/": "green"
 }
 
 [input]

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://fpsitnmy7rvl"]
+
+[ext_resource type="Texture2D" uid="uid://dtiv5nxf2nb1" path="res://Art/FireExtinguisherPlaceholder.png" id="1_oll2b"]
+
+[node name="FireExtinguisher" type="Node3D" unique_id=1266940735]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1515177143]
+transform = Transform3D(0.09, 0, 0, 0, 0.09, 0, 0, 0, 0.09, -0.011922121, -2.3841858e-07, 0.0065140724)
+texture = ExtResource("1_oll2b")

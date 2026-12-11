@@ -4,12 +4,12 @@ var cranks: Dictionary = {}
 
 signal timer_finished
 
-@export var default_time := 10.0
-
+@export var default_time := 300.0
 @onready var time_left := default_time
+
 var running := false
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not running:
 		return
 

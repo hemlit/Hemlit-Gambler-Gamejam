@@ -1,6 +1,6 @@
 extends Node3D
 
-@onready var engine = $Engine
+@onready var engine: EngineClass = $Engine
 @onready var canvas_layer = $CanvasLayer
 @export var main_camera: Camera3D
 
@@ -11,10 +11,14 @@ var is_rotating: bool = false
 
 func _ready() -> void:
 	engine.initialize(game_manager)
+	Global.start_timer()
 
 func initialize(gm: GameManager) -> void:
 	game_manager = gm
+	Global.timer_finished.connect(_on_time_finish)
 
+func _on_time_finish() -> void:
+	disable_engine_rotation_control()
 
 func disable_engine_rotation_control() -> void:
 	engine.set_handle_rotation_from_outside(false)
@@ -22,6 +26,9 @@ func disable_engine_rotation_control() -> void:
 	
 	
 func _unhandled_input(event: InputEvent) -> void:
+	if game_manager.current_game_state != game_manager.GameState.PLAYING:
+		return
+		
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
 		is_rotating = event.pressed
 		engine.set_handle_rotation_from_outside(is_rotating)
@@ -38,3 +45,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	var dx = mouse_movement_event.screen_relative.x
 	var dy = mouse_movement_event.screen_relative.y
 	engine.rotate_engine(dx / MOVEMENT_EASE, dy / MOVEMENT_EASE)
+	
+func reset_faces() -> void:
+	engine.reset_faces()

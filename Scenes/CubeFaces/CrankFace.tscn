@@ -6,11 +6,18 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_ki88q"]
 size = Vector3(0.37304688, 0.39648438, 1.2556152)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1e50o"]
+albedo_color = Color(1, 0.49333334, 0.19999999, 1)
+emission_enabled = true
+emission = Color(0.9, 0.5412, 0.07199998, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ki88q"]
+
 [node name="CrankFace" type="Node3D" unique_id=1085949793]
 script = ExtResource("1_1e50o")
 
 [node name="Crank" type="Node3D" parent="." unique_id=1202741448]
-transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 0.055462614, 0.1509049)
 script = ExtResource("1_3sl1e")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Crank" unique_id=1571423114]
@@ -23,4 +30,17 @@ size = Vector3(0.25683594, 0.26464844, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4613037)
 shape = SubResource("BoxShape3D_ki88q")
 
+[node name="Screen" type="MeshInstance3D" parent="." unique_id=866366829]
+transform = Transform3D(1, 0, 0, 0, 0.4078943, 0, 0, 0, 1, -0.66316307, -0.4532405, 0)
+material_override = SubResource("StandardMaterial3D_1e50o")
+mesh = SubResource("QuadMesh_ki88q")
+
+[node name="DisplayText" type="Label3D" parent="Screen" unique_id=1290924194]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0.010082244)
+modulate = Color(0.9862916, 0.9536471, 0.9346012, 1)
+outline_modulate = Color(1, 0.24519211, 0.38224223, 1)
+text = "0"
+font_size = 128
+
+[connection signal="crank" from="Crank" to="." method="_on_crank_crank"]
 [connection signal="input_event" from="Crank/Area3D" to="Crank" method="_on_area_3d_input_event"]

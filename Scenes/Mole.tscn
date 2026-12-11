@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cg4ykkep5ivml"]
+
+[ext_resource type="Texture2D" uid="uid://dahscvk4qfi81" path="res://Art/Gopher.png" id="1_d8w5t"]
+[ext_resource type="Script" uid="uid://dd8pefpl7rnns" path="res://Scripts/mole.gd" id="1_j5mhp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ki88q"]
+size = Vector3(0.107666016, 0.13964844, 0.09765625)
+
+[node name="Mole" type="Node3D" unique_id=2065807164]
+script = ExtResource("1_j5mhp")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1340245768]
+transform = Transform3D(0.008, 0, 0, 0, 0.008, 0, 0, 0, 0.008, 0, 0.04718864, 0)
+billboard = 2
+texture = ExtResource("1_d8w5t")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=542942645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.046531633, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1854380283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.010142773)
+shape = SubResource("BoxShape3D_ki88q")
+
+[connection signal="input_event" from="Area3D" to="." method="_on_area_3d_input_event"]

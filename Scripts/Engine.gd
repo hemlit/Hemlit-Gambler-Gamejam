@@ -1,4 +1,5 @@
 extends Node3D
+class_name EngineClass
 
 @onready var markers = $FaceMarkers.get_children() as Array[Marker3D]
 @onready var faces_collection = $Faces.get_children()
@@ -19,6 +20,13 @@ enum FaceOrientation {
 	BOTTOM
 }
 
+enum FaceEnum {
+	PLINKO,
+	POWER,
+	CRANK,
+	WACK
+}
+
 var orientation_mappings = {
 	"FrontFace": FaceOrientation.FRONT,
 	"BackFace": FaceOrientation.BACK,
@@ -30,11 +38,8 @@ var orientation_mappings = {
 
 
 func initialize(gm: GameManager) -> void:
+	Global.timer_finished.connect(_on_time_finish)
 	game_manager = gm
-
-func _ready() -> void:
-	for face in faces_collection:
-		face.initialize(game_manager)
 	
 
 func _process(delta: float) -> void:
@@ -66,4 +71,21 @@ func set_handle_rotation_from_outside(value: bool) -> void:
 func rotate_engine(h: float, v: float) -> void:
 	rotate_x(v)
 	rotate_y(h)
+	
+func on_crank() -> void:
+	var all_solved = faces_collection.all(func(x): return x.is_solved())
+	if all_solved:
+		game_manager.solved_level()
+	
+func reset_faces() -> void:
+	for face in faces_collection:
+		face.reset_with_level(game_manager.level)
+		
+		
+func _on_time_finish() -> void:
+	$InteractionBlockingArea.visible = true
+	
+
+func catch_fire_by(face: FaceEnum) -> void:
+	pass
 	

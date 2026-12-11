@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://d1duj8f10o3eg"]
+
+[ext_resource type="Script" uid="uid://k2nmrtisdq83" path="res://Scenes/CubeFaces/mole_face.gd" id="1_kp7sr"]
+[ext_resource type="Script" uid="uid://bvx4vlxx4jbpn" path="res://Scripts/hole_1.gd" id="2_ch1iv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kp7sr"]
+albedo_color = Color(0, 0, 0, 1)
+metallic_specular = 0.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mjbke"]
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.001
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ki88q"]
+size = Vector2(0.5, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ch1iv"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ch1iv"]
+size = Vector2(0.5, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_07urg"]
+albedo_color = Color(0.92, 0.20240003, 0.25023997, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ki88q"]
+size = Vector3(0.01, 0.024, 0.1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mjbke"]
+size = Vector2(0.01, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uj4k4"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mjbke"]
+size = Vector3(0.01, 0.01, 0.08)
+
+[node name="MoleFace" type="Node3D" unique_id=1787958213]
+script = ExtResource("1_kp7sr")
+
+[node name="Holes" type="Node3D" parent="." unique_id=1075475608]
+
+[node name="Hole1" type="Node3D" parent="Holes" unique_id=536602410]
+script = ExtResource("2_ch1iv")
+
+[node name="Mesh" type="MeshInstance3D" parent="Holes/Hole1" unique_id=1093245537]
+material_override = SubResource("StandardMaterial3D_kp7sr")
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="Hole2" type="Node3D" parent="Holes" unique_id=607868562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 0)
+script = ExtResource("2_ch1iv")
+
+[node name="Mesh" type="MeshInstance3D" parent="Holes/Hole2" unique_id=1328525293]
+material_override = SubResource("StandardMaterial3D_kp7sr")
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="Hole3" type="Node3D" parent="Holes" unique_id=1747378023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0)
+script = ExtResource("2_ch1iv")
+
+[node name="Mesh" type="MeshInstance3D" parent="Holes/Hole3" unique_id=1334576255]
+material_override = SubResource("StandardMaterial3D_kp7sr")
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="Hole4" type="Node3D" parent="Holes" unique_id=1473121000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0)
+script = ExtResource("2_ch1iv")
+
+[node name="Mesh" type="MeshInstance3D" parent="Holes/Hole4" unique_id=1803420952]
+material_override = SubResource("StandardMaterial3D_kp7sr")
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="Hole5" type="Node3D" parent="Holes" unique_id=533552154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.22)
+script = ExtResource("2_ch1iv")
+
+[node name="Mesh" type="MeshInstance3D" parent="Holes/Hole5" unique_id=1636213500]
+material_override = SubResource("StandardMaterial3D_kp7sr")
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="Hole6" type="Node3D" parent="Holes" unique_id=2134121838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 0.22)
+script = ExtResource("2_ch1iv")
+
+[node name="Mesh" type="MeshInstance3D" parent="Holes/Hole6" unique_id=1342248306]
+material_override = SubResource("StandardMaterial3D_kp7sr")
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="Hole7" type="Node3D" parent="Holes" unique_id=973571956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0.22)
+script = ExtResource("2_ch1iv")
+
+[node name="Mesh" type="MeshInstance3D" parent="Holes/Hole7" unique_id=751095639]
+material_override = SubResource("StandardMaterial3D_kp7sr")
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="Hole8" type="Node3D" parent="Holes" unique_id=242826209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0.22)
+script = ExtResource("2_ch1iv")
+
+[node name="Mesh" type="MeshInstance3D" parent="Holes/Hole8" unique_id=770477062]
+material_override = SubResource("StandardMaterial3D_kp7sr")
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="Hole9" type="Node3D" parent="Holes" unique_id=1503578037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.44)
+script = ExtResource("2_ch1iv")
+
+[node name="Mesh" type="MeshInstance3D" parent="Holes/Hole9" unique_id=1850425377]
+material_override = SubResource("StandardMaterial3D_kp7sr")
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="Hole10" type="Node3D" parent="Holes" unique_id=600588833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 0.44)
+script = ExtResource("2_ch1iv")
+
+[node name="Mesh" type="MeshInstance3D" parent="Holes/Hole10" unique_id=896711224]
+material_override = SubResource("StandardMaterial3D_kp7sr")
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="Hole11" type="Node3D" parent="Holes" unique_id=863033738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0.44)
+script = ExtResource("2_ch1iv")
+
+[node name="Mesh" type="MeshInstance3D" parent="Holes/Hole11" unique_id=159169243]
+material_override = SubResource("StandardMaterial3D_kp7sr")
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="Hole12" type="Node3D" parent="Holes" unique_id=87148624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0.44)
+script = ExtResource("2_ch1iv")
+
+[node name="Mesh" type="MeshInstance3D" parent="Holes/Hole12" unique_id=1462024031]
+material_override = SubResource("StandardMaterial3D_kp7sr")
+mesh = SubResource("CylinderMesh_mjbke")
+
+[node name="BaseScreen" type="MeshInstance3D" parent="." unique_id=1914165413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2954214, 0.0040060803, 0.6403758)
+mesh = SubResource("PlaneMesh_ki88q")
+surface_material_override/0 = SubResource("StandardMaterial3D_ch1iv")
+
+[node name="DangerScreen" type="MeshInstance3D" parent="." unique_id=958227752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2954214, 0.0050925463, 0.6403758)
+mesh = SubResource("PlaneMesh_ch1iv")
+surface_material_override/0 = SubResource("StandardMaterial3D_07urg")
+
+[node name="Area3D" type="Area3D" parent="DangerScreen" unique_id=1328597530]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DangerScreen/Area3D" unique_id=166846885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.013819307, 0)
+shape = SubResource("BoxShape3D_ki88q")
+
+[node name="Hand" type="MeshInstance3D" parent="." unique_id=1773171073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2954214, 0.00635333, 0.65047854)
+mesh = SubResource("PlaneMesh_mjbke")
+surface_material_override/0 = SubResource("StandardMaterial3D_uj4k4")
+
+[node name="HandArea" type="Area3D" parent="Hand" unique_id=1253572632]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hand/HandArea" unique_id=2000275748]
+shape = SubResource("BoxShape3D_mjbke")
+
+[connection signal="area_entered" from="DangerScreen/Area3D" to="." method="_on_area_3d_area_entered"]
+[connection signal="area_exited" from="DangerScreen/Area3D" to="." method="_on_area_3d_area_exited"]

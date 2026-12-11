@@ -21,7 +21,6 @@ func _process(delta: float) -> void:
 		active = false
 		if hold_value > 50:
 			crank.emit()
-			print("cranked")
 		hold_value = 0
 
 	
