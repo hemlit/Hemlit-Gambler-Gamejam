@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://rfysphdeqnav"]
+
+[ext_resource type="Script" uid="uid://6vmn8r2to1hq" path="res://Scripts/music.gd" id="1_476t3"]
+[ext_resource type="AudioStream" uid="uid://dpip22s8yd1mq" path="res://Audio/Music/jamdrum1.mp3" id="1_qxpp0"]
+[ext_resource type="AudioStream" uid="uid://d2ml1ykvjr65i" path="res://Audio/Music/jambass1.mp3" id="2_476t3"]
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_5qwf7"]
+stream_count = 2
+stream_0/stream = ExtResource("1_qxpp0")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("2_476t3")
+stream_1/volume = 0.0
+
+[node name="Music" type="Node" unique_id=1557329813]
+script = ExtResource("1_476t3")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1442655567]
+stream = SubResource("AudioStreamSynchronized_5qwf7")

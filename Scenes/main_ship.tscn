@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://4x0p03a3xn1a" path="res://Scenes/movable_camera.tscn" id="4_dgnva"]
 [ext_resource type="PackedScene" uid="uid://cypwgs2bbfdve" path="res://Scenes/timer_test.tscn" id="5_gb7ky"]
 [ext_resource type="PackedScene" uid="uid://uhdqo00lmgia" path="res://Scenes/timer_button.tscn" id="6_jeela"]
+[ext_resource type="PackedScene" uid="uid://61p6xtyu6lrb" path="res://Scenes/music_button.tscn" id="7_twa61"]
+[ext_resource type="PackedScene" uid="uid://bj5tv0d6247xf" path="res://Scenes/music_tester.tscn" id="8_0aagp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(248, 162)
@@ -55,6 +57,18 @@ offset_left = 53.0
 offset_top = 249.0
 offset_right = 189.0
 offset_bottom = 292.0
+
+[node name="MusicButton" parent="." unique_id=809271852 instance=ExtResource("7_twa61")]
+offset_left = 150.0
+offset_top = 152.0
+offset_right = 221.0
+offset_bottom = 190.0
+
+[node name="MusicTester" parent="." unique_id=2883199 instance=ExtResource("8_0aagp")]
+offset_left = 54.0
+offset_top = 344.0
+offset_right = 54.0
+offset_bottom = 344.0
 
 [connection signal="mouse_entered" from="PowerBoxDetector" to="." method="_on_power_box_detector_mouse_entered"]
 [connection signal="mouse_exited" from="PowerBoxDetector" to="." method="_on_power_box_detector_mouse_exited"]

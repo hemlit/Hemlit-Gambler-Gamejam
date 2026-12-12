@@ -5,6 +5,9 @@ var mouse_over_power := false
 var mouse_over_crank := false
 
 
+func _ready() -> void:
+	Music.play()
+
 #Scene mover
 func _input(event: InputEvent) -> void:
 	if mouse_over_power and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:

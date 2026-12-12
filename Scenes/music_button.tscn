@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://61p6xtyu6lrb"]
+
+[ext_resource type="Script" uid="uid://d2kkbay4dr6wr" path="res://music_button.gd" id="1_m8kyt"]
+
+[node name="MusicButton" type="Button" unique_id=715290280]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Track 1"
+script = ExtResource("1_m8kyt")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
