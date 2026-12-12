@@ -8,6 +8,7 @@ signal timer_finished
 @onready var time_left := default_time
 
 var running := false
+const UNIQUE_SHAPE_COUNT = 18
 
 func _physics_process(delta: float) -> void:
 	if not running:

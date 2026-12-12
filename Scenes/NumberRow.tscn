@@ -8,15 +8,37 @@ albedo_color = Color(0.8853471, 0.38611352, 0, 1)
 
 [node name="NumberRow" type="Node3D" unique_id=1058736396]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1340645916]
-mesh = SubResource("PlaneMesh_ki88q")
-surface_material_override/0 = SubResource("StandardMaterial3D_ki88q")
+[node name="first_term" type="Node3D" parent="." unique_id=1795437347]
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=56613823]
-mesh = SubResource("PlaneMesh_ki88q")
-surface_material_override/0 = SubResource("StandardMaterial3D_ki88q")
-
-[node name="Label3D" type="Label3D" parent="." unique_id=547189051]
+[node name="label" type="Label3D" parent="first_term" unique_id=547189051]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.010635614, 0)
 text = "22"
 font_size = 128
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="first_term" unique_id=1340645916]
+mesh = SubResource("PlaneMesh_ki88q")
+surface_material_override/0 = SubResource("StandardMaterial3D_ki88q")
+
+[node name="operator" type="Node3D" parent="." unique_id=1652072189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="label" type="Label3D" parent="operator" unique_id=1263972487]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.010635614, 0)
+text = "+"
+font_size = 128
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="operator" unique_id=1081426551]
+mesh = SubResource("PlaneMesh_ki88q")
+surface_material_override/0 = SubResource("StandardMaterial3D_ki88q")
+
+[node name="second_term" type="Node3D" parent="." unique_id=759725947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="label" type="Label3D" parent="second_term" unique_id=1000681129]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.010635614, 0)
+text = "22"
+font_size = 128
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="second_term" unique_id=953021683]
+mesh = SubResource("PlaneMesh_ki88q")
+surface_material_override/0 = SubResource("StandardMaterial3D_ki88q")

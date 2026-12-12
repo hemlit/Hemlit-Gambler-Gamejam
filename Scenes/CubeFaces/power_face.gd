@@ -103,11 +103,11 @@ func reset_counter() -> void:
 func reset_with_level(level: int) -> void:
 	var new_size = randf_range(0.8, 1.2)
 	var new_velocity = randf_range(0.2, MARKER_MAX_VELOCITY - 0.5)
-	if level > 3:
-		new_size = randf_range(0.6, 0.8)
 	if level > 5:
 		new_size = randf_range(0.2, 0.5)
 		new_velocity = randf_range(0.5, MARKER_MAX_VELOCITY)
+	if level > 3:
+		new_size = randf_range(0.6, 0.8)
 	
 	marker_velocity = new_velocity
 	set_marker_size(new_size)

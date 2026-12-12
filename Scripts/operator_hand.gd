@@ -12,3 +12,7 @@ func _process(_delta: float) -> void:
 		global_rotation = hand_angle.angle() + PI / 2
 		global_position = mouse_pos - hand_marker.position.rotated(global_rotation)
 	
+
+func push_event_animation() -> void:
+	
+	pass

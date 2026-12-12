@@ -22,7 +22,7 @@ func _ready() -> void:
 
 
 func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
-	if enabled and event.is_action(action_type):
+	if enabled and event.is_action_pressed(action_type):
 		interact_handle()
 		interacted.emit()
 		

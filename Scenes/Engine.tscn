@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bbrq1lcbvp4lc" path="res://Scenes/CubeFaces/PowerFace.tscn" id="3_3vv58"]
 [ext_resource type="PackedScene" uid="uid://gpblykb3drdh" path="res://Scenes/Interactables/Led.tscn" id="4_4dnpw"]
 [ext_resource type="PackedScene" uid="uid://w3y6tub2tmcb" path="res://Scenes/CubeFaces/CrankFace.tscn" id="5_2xonk"]
+[ext_resource type="PackedScene" uid="uid://e72t2ywww1br" path="res://Scenes/CubeFaces/NumberFace.tscn" id="7_ng1og"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4dnpw"]
 albedo_color = Color(0.87206584, 0.8343106, 0.6638617, 1)
@@ -120,6 +121,16 @@ transform = Transform3D(-5, 3.3881318e-20, 1.5893254e-07, -1.5893254e-07, -2.185
 [node name="CrankFace" parent="Faces" unique_id=1085949793 node_paths=PackedStringArray("engine_instance") instance=ExtResource("5_2xonk")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.32145536, -0.0634121, 0.5052291)
 engine_instance = NodePath("../..")
+
+[node name="NumberFace" parent="Faces" unique_id=551622431 node_paths=PackedStringArray("leds") instance=ExtResource("7_ng1og")]
+transform = Transform3D(-0.5, -7.54979e-08, 0, 7.54979e-08, -0.5, 0, 0, 0, 0.5, 0, -0.51185536, 0)
+leds = [NodePath("Led3"), NodePath("Led4")]
+
+[node name="Led3" parent="Faces/NumberFace" unique_id=1372816796 instance=ExtResource("4_4dnpw")]
+transform = Transform3D(8.7422784e-08, 3.019916e-07, -2, 1.3200473e-14, -2, -3.019916e-07, -2, 1.1011428e-20, -8.7422784e-08, -0.7178912, 0.036563158, -0.7136131)
+
+[node name="Led4" parent="Faces/NumberFace" unique_id=1987056220 instance=ExtResource("4_4dnpw")]
+transform = Transform3D(8.7422784e-08, 3.019916e-07, -2, 1.3200473e-14, -2, -3.019916e-07, -2, 1.1011428e-20, -8.7422784e-08, 0.6524847, -0.7412666, 1.0836642)
 
 [node name="Area3D" type="Area3D" parent="." unique_id=820895115]
 

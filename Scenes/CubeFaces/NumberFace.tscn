@@ -1,6 +1,60 @@
 [gd_scene format=3 uid="uid://e72t2ywww1br"]
 
 [ext_resource type="Script" uid="uid://c0rhf6u81g67r" path="res://Scenes/CubeFaces/number_face.gd" id="1_bice0"]
+[ext_resource type="PackedScene" uid="uid://by6btmdnq0nyn" path="res://Scenes/shape_button.tscn" id="2_prpa6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ki88q"]
+albedo_color = Color(0.9124133, 0.42937726, 0.12906867, 1)
+emission_enabled = true
+emission = Color(0.820151, 0.39323536, 0.15513831, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mjbke"]
+size = Vector2(1, 1)
 
 [node name="NumberFace" type="Node3D" unique_id=551622431]
 script = ExtResource("1_bice0")
+
+[node name="ScreenShapes" type="Node3D" parent="." unique_id=1430501458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015002608, 0)
+
+[node name="ScreenMesh" type="MeshInstance3D" parent="." unique_id=2014624373]
+material_override = SubResource("StandardMaterial3D_ki88q")
+mesh = SubResource("PlaneMesh_mjbke")
+
+[node name="ShapedButtons" type="Node3D" parent="." unique_id=107921288]
+
+[node name="ShapeButton1" parent="ShapedButtons" unique_id=1183493194 instance=ExtResource("2_prpa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7)
+
+[node name="ShapeButton2" parent="ShapedButtons" unique_id=330759835 instance=ExtResource("2_prpa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0, -0.7)
+
+[node name="ShapeButton3" parent="ShapedButtons" unique_id=1870645587 instance=ExtResource("2_prpa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0, -0.7)
+
+[node name="ShapeButton10" parent="ShapedButtons" unique_id=1580504477 instance=ExtResource("2_prpa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.7)
+
+[node name="ShapeButton11" parent="ShapedButtons" unique_id=1331152928 instance=ExtResource("2_prpa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0, 0.7)
+
+[node name="ShapeButton12" parent="ShapedButtons" unique_id=1695594382 instance=ExtResource("2_prpa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0, 0.7)
+
+[node name="ShapeButton4" parent="ShapedButtons" unique_id=850942990 instance=ExtResource("2_prpa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, 0)
+
+[node name="ShapeButton5" parent="ShapedButtons" unique_id=981437347 instance=ExtResource("2_prpa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, 0.35)
+
+[node name="ShapeButton6" parent="ShapedButtons" unique_id=772369468 instance=ExtResource("2_prpa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, -0.35)
+
+[node name="ShapeButton7" parent="ShapedButtons" unique_id=2132018725 instance=ExtResource("2_prpa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0, 0)
+
+[node name="ShapeButton8" parent="ShapedButtons" unique_id=1193352708 instance=ExtResource("2_prpa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0, 0.35)
+
+[node name="ShapeButton9" parent="ShapedButtons" unique_id=891370112 instance=ExtResource("2_prpa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0, -0.35)
