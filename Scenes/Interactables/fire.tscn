@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bwy65vdqw066f"]
+
+[ext_resource type="Script" uid="uid://ohe0r86h3k6b" path="res://Scenes/Interactables/fire.gd" id="1_y8p8i"]
+[ext_resource type="SpriteFrames" uid="uid://dqjpx6admgrf0" path="res://Resources/fire_spritesheet.tres" id="2_y8p8i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_blmd3"]
+size = Vector3(0.2, 0.2, 0.2)
+
+[node name="Fire" type="Node3D" unique_id=169793741]
+script = ExtResource("1_y8p8i")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1482094038]
+transform = Transform3D(0.08, 0, 0, 0, 0.08, 0, 0, 0, 0.08, 0, 0.0730578, 0)
+billboard = 1
+sprite_frames = ExtResource("2_y8p8i")
+frame_progress = 0.7682417
+
+[node name="FireArea" type="Area3D" parent="." unique_id=32653103]
+collision_layer = 8
+collision_mask = 8
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FireArea" unique_id=1094748268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07671304, 0)
+shape = SubResource("BoxShape3D_blmd3")
+
+[connection signal="area_entered" from="FireArea" to="." method="_on_area_3d_area_entered"]
+[connection signal="area_exited" from="FireArea" to="." method="_on_fire_area_area_exited"]

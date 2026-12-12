@@ -9,12 +9,12 @@ var hold_value: float = 0
 
 signal crank
 
-func _on_area_3d_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+func _on_area_3d_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.is_action("interact"):
 		active = true
 		
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	rotation.x = deg_to_rad(base_rotation_x + clamp(hold_value, 0, -base_rotation_x))
 	
 	if Input.is_action_just_released("interact"):

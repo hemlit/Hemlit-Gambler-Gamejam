@@ -1,9 +1,22 @@
 [gd_scene format=3 uid="uid://fpsitnmy7rvl"]
 
+[ext_resource type="Script" uid="uid://x24gpqunw3mk" path="res://Scripts/fire_extinguisher.gd" id="1_2785t"]
 [ext_resource type="Texture2D" uid="uid://dtiv5nxf2nb1" path="res://Art/FireExtinguisherPlaceholder.png" id="1_oll2b"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_oll2b"]
+size = Vector3(0.23925781, 0.53222656, 0.17871094)
+
 [node name="FireExtinguisher" type="Node3D" unique_id=1266940735]
+script = ExtResource("1_2785t")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1515177143]
 transform = Transform3D(0.09, 0, 0, 0, 0.09, 0, 0, 0, 0.09, -0.011922121, -2.3841858e-07, 0.0065140724)
 texture = ExtResource("1_oll2b")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1157664768]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=457209201]
+shape = SubResource("BoxShape3D_oll2b")
+debug_color = Color(0.8303536, 0.49552584, 0.7089407, 0.41960785)
+
+[connection signal="input_event" from="Area3D" to="." method="_on_area_3d_input_event"]

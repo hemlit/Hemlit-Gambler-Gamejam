@@ -13,6 +13,9 @@ albedo_color = Color(0.87206584, 0.8343106, 0.6638617, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ki88q"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ng1og"]
+size = Vector3(2, 2, 2)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_ki88q"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mjbke"]
@@ -118,9 +121,19 @@ transform = Transform3D(-5, 2.3293406e-20, 1.5893254e-07, -1.5893254e-07, -2.185
 [node name="Led2" parent="Faces/PowerFace" unique_id=1949298137 instance=ExtResource("4_4dnpw")]
 transform = Transform3D(-5, 3.3881318e-20, 1.5893254e-07, -1.5893254e-07, -2.1855693e-07, -5, 6.947162e-15, -5, 2.1855693e-07, 2.650854, -0.9170457, -0.06527662)
 
-[node name="CrankFace" parent="Faces" unique_id=1085949793 node_paths=PackedStringArray("engine_instance") instance=ExtResource("5_2xonk")]
+[node name="CrankFace" parent="Faces" unique_id=1085949793 node_paths=PackedStringArray("engine_instance", "fire_debuf_area") instance=ExtResource("5_2xonk")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.32145536, -0.0634121, 0.5052291)
 engine_instance = NodePath("../..")
+fire_debuf_area = NodePath("FireDebuff")
+
+[node name="FireDebuff" type="Area3D" parent="Faces/CrankFace" unique_id=2018683924]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -0.6429107, 0.1268242, -1.0104582)
+collision_layer = 0
+collision_mask = 8
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Faces/CrankFace/FireDebuff" unique_id=168798864]
+shape = SubResource("BoxShape3D_ng1og")
 
 [node name="NumberFace" parent="Faces" unique_id=551622431 node_paths=PackedStringArray("leds") instance=ExtResource("7_ng1og")]
 transform = Transform3D(-0.5, -7.54979e-08, 0, 7.54979e-08, -0.5, 0, 0, 0, 0.5, 0, -0.51185536, 0)
@@ -144,3 +157,5 @@ visible = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionBlockingArea" unique_id=1424379272]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
 shape = SubResource("BoxShape3D_mjbke")
+
+[node name="FireSpawner" type="Node3D" parent="." unique_id=1984489334]

@@ -31,10 +31,14 @@ script = ExtResource("3_g3fhm")
 
 [node name="TextureRect" type="TextureRect" parent="Control" unique_id=533720863]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-scale = Vector2(0.8, 0.8)
+offset_left = 100.0
+offset_right = -200.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.7, 0.7)
 pivot_offset = Vector2(1420, 250)
 texture = ExtResource("2_1l7gv")
 
@@ -49,8 +53,7 @@ offset_right = -280.0
 offset_bottom = -50.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/normal_font_size = 64
-text = "Hey ROOKIE! Orientation already started.
-If I don't see you in 5 minutes you can kiss that job goodbye.
-We already took your deposit to use the company space ship.
-So if you EVER plan on seeing a paycheck, you better crank it up to 11."
+theme_override_font_sizes/normal_font_size = 96
+text = "placeholder"
+horizontal_alignment = 1
+vertical_alignment = 1

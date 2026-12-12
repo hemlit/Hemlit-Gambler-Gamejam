@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://gpblykb3drdh"]
 
 [ext_resource type="Script" uid="uid://bw3m0oanfocaw" path="res://Scenes/Interactables/led.gd" id="1_e1swb"]
+[ext_resource type="AudioStream" uid="uid://crv0nbkiuyi4i" path="res://Audio/led-toggle.mp3" id="2_88dd4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wblsk"]
 albedo_color = Color(0.4453897, 0.18782043, 0.3450509, 1)
@@ -13,3 +14,9 @@ script = ExtResource("1_e1swb")
 [node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=447095877]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_wblsk")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=505469486]
+stream = ExtResource("2_88dd4")
+unit_size = 4.18
+max_distance = 2.0
+bus = &"Sfx"

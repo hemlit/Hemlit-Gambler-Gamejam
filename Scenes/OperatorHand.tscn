@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://pan034ahsyc7" path="res://Scripts/operator_hand.gd" id="1_k8udf"]
 [ext_resource type="AudioStream" uid="uid://cgg5qvn3hkuwi" path="res://Audio/button_click.mp3" id="3_kawf6"]
 [ext_resource type="Texture2D" uid="uid://dbn7dh4bfajkx" path="res://Art/TempOperatorHandHit.png" id="4_j6ivd"]
+[ext_resource type="Texture2D" uid="uid://cvncl2jvdtptu" path="res://Art/FireExtLiquid.png" id="6_0ugql"]
+[ext_resource type="Texture2D" uid="uid://dtiv5nxf2nb1" path="res://Art/FireExtinguisherPlaceholder.png" id="6_enm6i"]
+[ext_resource type="AudioStream" uid="uid://dvy24xl1kb0mc" path="res://Audio/fire_ext.wav" id="8_vsifg"]
 
 [sub_resource type="Animation" id="Animation_j4j8o"]
 length = 0.001
@@ -47,7 +50,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_enm6i"]
 resource_name = "hit"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -97,10 +100,12 @@ script = ExtResource("1_j4j8o")
 [node name="Body" type="Marker2D" parent="." unique_id=23084209]
 position = Vector2(1003, 1084)
 
-[node name="HandGroup" type="Node2D" parent="." unique_id=1570242812 node_paths=PackedStringArray("body_marker")]
+[node name="HandGroup" type="Node2D" parent="." unique_id=1570242812 node_paths=PackedStringArray("body_marker", "smoke_left", "smoke_right")]
 z_index = 10
 script = ExtResource("1_k8udf")
 body_marker = NodePath("../Body")
+smoke_left = NodePath("Hand/SmokeLeft")
+smoke_right = NodePath("Hand/SmokeRight")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="HandGroup" unique_id=1714428921]
 stream = ExtResource("3_kawf6")
@@ -111,9 +116,29 @@ root_node = NodePath("../Sprite3D")
 libraries/ = SubResource("AnimationLibrary_0ugql")
 
 [node name="Sprite3D" type="Sprite2D" parent="HandGroup" unique_id=1811304772]
+z_index = 10
 position = Vector2(0, 50)
 scale = Vector2(0.31, 0.31)
 texture = ExtResource("1_4ro86")
 
 [node name="Hand" type="Marker2D" parent="HandGroup" unique_id=1234142379]
 position = Vector2(0, -566)
+
+[node name="SmokeLeft" type="Sprite2D" parent="HandGroup/Hand" unique_id=1425057329]
+position = Vector2(-35, -28)
+texture = ExtResource("6_0ugql")
+
+[node name="SmokeRight" type="Sprite2D" parent="HandGroup/Hand" unique_id=830579219]
+scale = Vector2(0.7368421, 0.73157895)
+texture = ExtResource("6_0ugql")
+
+[node name="FireExtSprite" type="Sprite2D" parent="HandGroup/Hand" unique_id=819293083]
+visible = false
+position = Vector2(0, 25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_enm6i")
+offset = Vector2(0, 238)
+
+[node name="FireExtSound" type="AudioStreamPlayer2D" parent="HandGroup/Hand" unique_id=216424953]
+stream = ExtResource("8_vsifg")
+bus = &"Sfx"

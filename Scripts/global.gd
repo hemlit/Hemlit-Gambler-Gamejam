@@ -4,11 +4,16 @@ var cranks: Dictionary = {}
 
 signal timer_finished
 
-@export var default_time := 300.0
-@onready var time_left := default_time
+@export var default_time: float = 300.0
+@onready var time_left: float = default_time
+
+const DEBUG = false
 
 var running := false
 const UNIQUE_SHAPE_COUNT = 18
+
+func _ready() -> void:
+	pass
 
 func _physics_process(delta: float) -> void:
 	if not running:

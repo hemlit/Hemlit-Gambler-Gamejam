@@ -1,8 +1,12 @@
 extends Node3D
 class_name EngineClass
 
+const MARKERS_SIZE: int = 6
 @onready var markers = $FaceMarkers.get_children() as Array[Marker3D]
 @onready var faces_collection = $Faces.get_children()
+@onready var fire_spawner_collection = $FireSpawner
+
+const fire_tscn = preload("res://Scenes/Interactables/fire.tscn")
 
 var game_manager: GameManager
 
@@ -10,6 +14,7 @@ var target_rotation: Vector3 = Vector3(0, 0, 0)
 var is_rotating: bool = false
 var current_face_orientation: FaceOrientation = FaceOrientation.FRONT
 
+var fire_spawn_timer: Timer
 
 enum FaceOrientation {
 	FRONT,
@@ -27,6 +32,7 @@ enum FaceEnum {
 	WACK
 }
 
+
 var orientation_mappings = {
 	"FrontFace": FaceOrientation.FRONT,
 	"BackFace": FaceOrientation.BACK,
@@ -37,11 +43,34 @@ var orientation_mappings = {
 }
 
 
+var fire_collection_on_face: Dictionary = {
+	FaceOrientation.FRONT: [],
+	FaceOrientation.BACK: [],
+	FaceOrientation.RIGHT: [],
+	FaceOrientation.LEFT: [],
+	FaceOrientation.TOP: [],
+	FaceOrientation.BOTTOM: [],
+}
+
 func initialize(gm: GameManager) -> void:
 	Global.timer_finished.connect(_on_time_finish)
 	game_manager = gm
 	
+func _ready() -> void:
+	fire_spawn_timer = Timer.new()
+	fire_spawn_timer.one_shot = true
+	fire_spawn_timer.timeout.connect(_on_fire_scheduler_time_out)
+	add_child(fire_spawn_timer)
+	_schedule_next_fire_spawn()
 
+func _on_fire_scheduler_time_out() -> void:
+	if Global.running:
+		spawn_fire(LevelManager.FireQuantity())
+	_schedule_next_fire_spawn()
+	
+func _schedule_next_fire_spawn() -> void:
+	fire_spawn_timer.start(LevelManager.FireScheduleInterval())
+	
 func _process(delta: float) -> void:
 	if is_rotating:
 		return
@@ -73,6 +102,10 @@ func rotate_engine(h: float, v: float) -> void:
 	rotate_y(h)
 	
 func on_crank() -> void:
+	if Global.DEBUG:
+		game_manager.solved_level()
+		return
+	
 	var all_solved = faces_collection.all(func(x): return x.is_solved())
 	if all_solved:
 		game_manager.solved_level()
@@ -83,8 +116,41 @@ func reset_faces() -> void:
 		
 		
 func _on_time_finish() -> void:
-	$InteractionBlockingArea.visible = true
-	
+	disable_engine_interactions()
 
-func catch_fire_by(face: FaceEnum) -> void:
+
+func disable_engine_interactions() -> void:
+	$InteractionBlockingArea.visible = true
+
+func enable_engine_interactions() -> void:
+	$InteractionBlockingArea.visible = false
+
+func catch_fire_by(_face: FaceEnum) -> void:
 	pass
+	
+	
+func _on_fire_ext_consumed() -> void:
+	game_manager.handle_fire_ext()
+	
+	
+func spawn_fire(count: int) -> void:
+	var marker_index = randi() % MARKERS_SIZE
+	var marker = markers[marker_index]
+	
+	for k in range(count):
+		var fire_instance = fire_tscn.instantiate()
+		var dw = randf_range(-0.5, 0.5)
+		var dh = randf_range(-0.5, 0.5)
+		var surf_vector = marker.position * 0.62
+		if marker.position.x != 0.0:
+			fire_instance.position = surf_vector + Vector3(0, dw, dh)
+		if marker.position.y != 0.0:
+			fire_instance.position = surf_vector + Vector3(dw, 0, dh)
+		if marker.position.z != 0.0:
+			fire_instance.position = surf_vector + Vector3(dw, dh, 0)
+		fire_spawner_collection.add_child(fire_instance)
+
+
+func burn_trying_to_crank() -> void:
+	game_manager.burn_trying_to_crank()
+	

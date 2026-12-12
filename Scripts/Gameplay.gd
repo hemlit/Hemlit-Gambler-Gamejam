@@ -1,19 +1,32 @@
 extends Node3D
 
+const outro_lost_cutscene_scn = preload("res://Scenes/Cutscenes/outro_lose_scene.tscn") 
+const screen_fire_ext_tscn = preload("res://Scenes/screen_fire_ext.tscn")
+const outro_win_cutscene_scn = preload("res://Scenes/Cutscenes/outro_win_scene.tscn") 
+
+
 @onready var engine: EngineClass = $Engine
 @onready var canvas_layer = $CanvasLayer
 @export var main_camera: Camera3D
 
+@onready var music_manager: MusicManager = $Music
+@onready var fire_ext_smoke_area = $FireExtinguisherSmokeArea
+
+
 var game_manager: GameManager
 
 var operator_hand_node: Node2D
+var countdown_timer: Control
+var ui_control_node: Control
 var current_level: int = 0
 var is_rotating: bool = false
 
 func _ready() -> void:
 	operator_hand_node = canvas_layer.get_node("OperatorHand")
+	ui_control_node = canvas_layer.get_node("UIControl")
+	countdown_timer = ui_control_node.get_node("CountdownTimer")
 	engine.initialize(game_manager)
-	Global.start_timer()
+	
 
 func initialize(gm: GameManager) -> void:
 	game_manager = gm
@@ -21,6 +34,40 @@ func initialize(gm: GameManager) -> void:
 
 func _on_time_finish() -> void:
 	disable_engine_rotation_control()
+	#ui_control_node.get_node("CountdownTimer").queue_free()
+	var timer: Timer = Timer.new()
+	timer.one_shot = true
+	timer.wait_time = 3
+	timer.timeout.connect(_move_and_reset)
+	add_child(timer)
+	timer.start()
+	
+func _move_and_reset() -> void:
+	engine.target_rotation = Vector3(0, 0, 0)
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(main_camera, "position:y", main_camera.position.y - 0.5, 1.0)
+	var lost_instance = outro_lost_cutscene_scn.instantiate()
+	lost_instance.game_manager = game_manager
+	ui_control_node.add_child(lost_instance)
+	
+
+func fire_win_scene() -> void:
+	#ui_control_node.get_node("CountdownTimer").queue_free()
+	var timer: Timer = Timer.new()
+	timer.one_shot = true
+	timer.wait_time = 3
+	timer.timeout.connect(transition_to_win_scene)
+	add_child(timer)
+	timer.start()
+
+func transition_to_win_scene() -> void:
+	var won_instance = outro_win_cutscene_scn.instantiate()
+	won_instance.game_manager = game_manager
+	ui_control_node.add_child(won_instance)
+	
+
 
 func disable_engine_rotation_control() -> void:
 	engine.set_handle_rotation_from_outside(false)
@@ -28,6 +75,10 @@ func disable_engine_rotation_control() -> void:
 
 	
 func _input(event: InputEvent) -> void:
+	if operator_hand_node.get_state() == OperatorHand.HandState.EXTINGUISHER and event.is_action_pressed("drop"):
+		fire_ext_droped()
+		
+	
 	if event is InputEventMouseButton and event.is_action_pressed("interact"):
 		interacted_with_environment()
 		
@@ -51,9 +102,48 @@ func _input(event: InputEvent) -> void:
 	var dy = mouse_movement_event.screen_relative.y
 	engine.rotate_engine(dx / MOVEMENT_EASE, dy / MOVEMENT_EASE)
 	
-	
+func stop_game() -> void:
+	engine.disable_engine_interactions()
+	music_manager.stop_with_ease()
+	countdown_timer.get_node("AnimationPlayer").play("timer_go_up")
+
 func reset_faces() -> void:
 	engine.reset_faces()
 	
 func interacted_with_environment() -> void:
 	operator_hand_node.fire_push_event_animation()
+
+func _on_intro_cutscene_end() -> void:
+	game_manager.start_game()
+	Global.start_timer()
+	music_manager.play()
+	countdown_timer.get_node("AnimationPlayer").play("timer_go_down")
+	
+	
+func spawn_extinguisher_item_on_screen() -> void:
+	var fire_ext = screen_fire_ext_tscn.instantiate()
+	fire_ext.game_manager = game_manager
+	canvas_layer.add_child(fire_ext)
+	
+	
+func fire_ext_picked_up() -> void:
+	engine.disable_engine_interactions()
+	operator_hand_node.set_state_fire_ext()
+	fire_ext_smoke_area.set_state_fire_ext()
+	ui_control_node.activate_drop_label()
+	
+func fire_ext_droped() -> void:
+	engine.enable_engine_interactions()
+	operator_hand_node.set_state_free()
+	fire_ext_smoke_area.set_state_free()
+	ui_control_node.deactivate_drop_label()
+	
+@onready var fire_anim_player = $CanvasLayer/UIControl/FireAnim/FireAnimPlayer
+
+func overheat_animation() -> void:
+	fire_anim_player.play("fire_spread")
+	var tween = create_tween()
+	tween.tween_method(RenderingServer.set_default_clear_color, Color("#061649"), Color("ad4e46ff"), 0.75)
+	tween.tween_method(RenderingServer.set_default_clear_color, Color("ad4e46ff"), Color("#061649"), 0.75)
+	tween.play()
+	

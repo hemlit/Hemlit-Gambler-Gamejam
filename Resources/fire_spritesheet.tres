@@ -1,0 +1,46 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dqjpx6admgrf0"]
+
+[ext_resource type="Texture2D" uid="uid://isdmgtvvrm07" path="res://Art/fire_animation.png" id="1_x32j2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8p8i"]
+atlas = ExtResource("1_x32j2")
+region = Rect2(0, 0, 480, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5m11"]
+atlas = ExtResource("1_x32j2")
+region = Rect2(480, 0, 480, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ldhr"]
+atlas = ExtResource("1_x32j2")
+region = Rect2(960, 0, 480, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4am0i"]
+atlas = ExtResource("1_x32j2")
+region = Rect2(1440, 0, 480, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_38hn2"]
+atlas = ExtResource("1_x32j2")
+region = Rect2(1920, 0, 480, 480)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y8p8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5m11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ldhr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4am0i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_38hn2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]

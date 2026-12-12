@@ -1,12 +1,12 @@
 extends Label
 
-func _process(delta: float) -> void:
-	#there's different ways to display this
-	#whole seconds: label.text = "%d" % ceili(Global.time_left)
-	#clock time:
-	#var total := ceili(Global.time_left)
-	#label.text = "%02d:%02d" % [total / 60, total % 60]
-	#I'm just using decimals here
-	text = "%.1f" % Global.time_left
+func _process(_delta: float) -> void:
+	text = format_time()
 	
 	
+func format_time() -> String:
+	var time = Global.time_left
+	var minutes = int(time) / 60
+	var seconds = int(time) % 60
+	var centiseconds = int((time - int(time)) * 100)
+	return "%02d:%02d.%02d" % [minutes, seconds, centiseconds]

@@ -13,29 +13,26 @@ var holes_collection: Array[Hole] = []
 var current_size: float = 0
 var general_screen_size: float
 
-var hand_mole_kill_increment = 0.05
-const HAND_MAX_VELOCITY = 0.008
+var hand_mole_kill_increment
 var spawn_timer: Timer
 
 func _ready() -> void:
-	for led in leds:
-		led.turn_off()
 	general_screen_size = base_screen.mesh.size.x
 	for child in holes_node.get_children():
 		if child is Hole:
 			holes_collection.append(child)
-			
-	set_danger_area_size_and_position(0.2)
 	
 	spawn_timer = Timer.new()
 	spawn_timer.one_shot = true
 	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
 	add_child(spawn_timer)
 	_schedule_next_spawn()
+	
+	reset_face()
 
 func _physics_process(delta: float) -> void:
 	if hand.position.x > base_screen.position.x  -general_screen_size/2 + hand.mesh.size.x * 1.2:
-		hand.position.x -= delta * HAND_MAX_VELOCITY
+		hand.position.x -= delta * LevelManager.MoleFaceHandVelocity()
 		
 func is_solved() -> bool:
 	return hand_is_inside
@@ -49,20 +46,24 @@ func set_danger_area_size_and_position(size: float) -> void:
 	var collision_shape = danger_screen.get_child(0).get_node("CollisionShape3D") as CollisionShape3D
 	collision_shape.shape.size.x = size
 	
-func reset_with_level(level: int) -> void:
-	hand.position.x = base_screen.position.x - general_screen_size * 0.25
-	hand_is_inside = false
+func reset_face() -> void:
+	reset_with_level(-1)
+	
+func reset_with_level(UNUSED: int) -> void:
 	for led in leds:
 		led.turn_off()
+		
+	set_danger_area_size_and_position(LevelManager.DangerScreenSize())
+	hand_mole_kill_increment = LevelManager.MoleKillIncrement()
+	hand.position.x = base_screen.position.x - general_screen_size * 0.3
+	hand_is_inside = false
 
 func _schedule_next_spawn():
-	var min_spawn_time = 1
-	var max_spawn_time = 4
-	spawn_timer.wait_time = randf_range(min_spawn_time, max_spawn_time)
+	spawn_timer.wait_time = LevelManager.MoleSpawnTimer()
 	spawn_timer.start()
 	
 func _on_spawn_timer_timeout():
-	try_spawn(randi() % 2 + 1)
+	try_spawn(LevelManager.MoleSpawnQuantity())
 	_schedule_next_spawn()
 
 func try_spawn(quantity: int) -> void:
@@ -73,7 +74,7 @@ func try_spawn(quantity: int) -> void:
 		quantity = quantity - 1
 		var hole: Hole = holes_that_can_spawn.pop_back()
 		var mole_instance = mole_tscn.instantiate()
-		mole_instance.initialize(3)
+		mole_instance.initialize(LevelManager.MoleTimeoutTime())
 		mole_instance.killed.connect(_on_mole_kill)
 		add_child(mole_instance)
 		mole_instance.position = hole.position

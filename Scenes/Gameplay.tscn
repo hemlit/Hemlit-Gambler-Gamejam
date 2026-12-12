@@ -4,14 +4,167 @@
 [ext_resource type="PackedScene" uid="uid://bj7diodtjjbg7" path="res://Scenes/Engine.tscn" id="1_yijg0"]
 [ext_resource type="PackedScene" uid="uid://q6tvr6pofcjh" path="res://Scenes/OperatorHand.tscn" id="2_ovofm"]
 [ext_resource type="PackedScene" uid="uid://ysqt6c7161" path="res://Scenes/Ship3D.tscn" id="2_tdndw"]
+[ext_resource type="PackedScene" uid="uid://rfysphdeqnav" path="res://Scenes/music.tscn" id="2_uotjs"]
 [ext_resource type="Script" uid="uid://bwf5stetie12q" path="res://Scenes/canvas_layer.gd" id="5_u8j7u"]
-[ext_resource type="PackedScene" uid="uid://cypwgs2bbfdve" path="res://Scenes/timer_test.tscn" id="7_rhmiw"]
-[ext_resource type="PackedScene" uid="uid://da0dst5h4egem" path="res://Scenes/Intro/intro_scene.tscn" id="7_uotjs"]
+[ext_resource type="PackedScene" uid="uid://da0dst5h4egem" path="res://Scenes/Cutscenes/intro_scene.tscn" id="7_uotjs"]
 [ext_resource type="PackedScene" uid="uid://cibki6f7kpg7u" path="res://Components/CameraPanEffectComponent.tscn" id="7_xwjbm"]
+[ext_resource type="PackedScene" uid="uid://cypwgs2bbfdve" path="res://Scenes/screen_timer.tscn" id="8_uotjs"]
+[ext_resource type="Script" uid="uid://0vwmvwhiaag0" path="res://Scenes/ui_control.gd" id="8_vu60g"]
+[ext_resource type="Script" uid="uid://bau58gk3f1aol" path="res://Scenes/fire_extinguisher_smoke_area.gd" id="11_cfeic"]
+[ext_resource type="SpriteFrames" uid="uid://dqjpx6admgrf0" path="res://Resources/fire_spritesheet.tres" id="11_w5l26"]
+[ext_resource type="Script" uid="uid://gyo07m5yukx" path="res://Scenes/animated_sprite_2d.gd" id="12_7wr7o"]
+
+[sub_resource type="Animation" id="Animation_5klrq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_7wr7o"]
+resource_name = "fire_spread"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.76666665, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.29411766), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5klrq"]
+_data = {
+&"RESET": SubResource("Animation_5klrq"),
+&"fire_spread": SubResource("Animation_7wr7o")
+}
+
+[sub_resource type="Animation" id="Animation_vu60g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(516, -116)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [516.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_cfeic"]
+resource_name = "timer_go_down"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(516, -132), Vector2(516, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"start_animation"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_w5l26"]
+resource_name = "timer_go_up"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -132.0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"stop_animation"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w5l26"]
+_data = {
+&"RESET": SubResource("Animation_vu60g"),
+&"timer_go_down": SubResource("Animation_cfeic"),
+&"timer_go_up": SubResource("Animation_w5l26")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w5l26"]
+size = Vector3(0.3, 0.3, 0.31039795)
 
 [node name="Gameplay" type="Node3D" unique_id=202519321 node_paths=PackedStringArray("main_camera")]
 script = ExtResource("1_r5ka5")
 main_camera = NodePath("MainCamera")
+
+[node name="Music" parent="." unique_id=1557329813 instance=ExtResource("2_uotjs")]
 
 [node name="DecorativeBackgroundScene" parent="." unique_id=1412214522 instance=ExtResource("2_tdndw")]
 transform = Transform3D(1.5328248, 0, -0.66250944, 0, 1.2371718, 0, 0.7900357, 0, 1.2853985, -1.2927012, -0.44350243, 1.912874)
@@ -35,21 +188,88 @@ script = ExtResource("5_u8j7u")
 
 [node name="OperatorHand" parent="CanvasLayer" unique_id=1906607300 instance=ExtResource("2_ovofm")]
 
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=1603625800]
+[node name="UIControl" type="Control" parent="CanvasLayer" unique_id=1603625800]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_vu60g")
 
-[node name="IntroScene" parent="CanvasLayer/Control" unique_id=888705934 instance=ExtResource("7_uotjs")]
+[node name="FireAnim" type="Control" parent="CanvasLayer/UIControl" unique_id=289090460]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(582, 648)
+mouse_filter = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/UIControl/FireAnim" unique_id=772794046]
+position = Vector2(132, 749)
+sprite_frames = ExtResource("11_w5l26")
+frame_progress = 0.5893121
+offset = Vector2(0, -242)
+script = ExtResource("12_7wr7o")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="CanvasLayer/UIControl/FireAnim" unique_id=1269270805]
+position = Vector2(1003, 749)
+sprite_frames = ExtResource("11_w5l26")
+frame_progress = 0.969891
+offset = Vector2(2, -240)
+script = ExtResource("12_7wr7o")
+
+[node name="FireAnimPlayer" type="AnimationPlayer" parent="CanvasLayer/UIControl/FireAnim" unique_id=1315801382]
+libraries/ = SubResource("AnimationLibrary_5klrq")
+
+[node name="CountdownTimer" parent="CanvasLayer/UIControl" unique_id=689175649 instance=ExtResource("8_uotjs")]
+layout_mode = 1
+offset_top = -116.0
+offset_bottom = -56.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/UIControl/CountdownTimer" unique_id=264692434]
+libraries/ = SubResource("AnimationLibrary_w5l26")
+
+[node name="IntroScene" parent="CanvasLayer/UIControl" unique_id=47159566 instance=ExtResource("7_uotjs")]
 layout_mode = 1
 
-[node name="timer_test" parent="CanvasLayer/Control" unique_id=609145992 instance=ExtResource("7_rhmiw")]
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_right = 1.0
-offset_bottom = 23.0
+[node name="DropLabel" type="Label" parent="CanvasLayer/UIControl" unique_id=986795104]
+visible = false
+z_index = 20
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = -95.0
+offset_right = 3.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 4
+theme_override_font_sizes/font_size = 48
+text = "[ G ] to Drop"
+horizontal_alignment = 1
+
+[node name="FireExtinguisherSmokeArea" type="Area3D" parent="." unique_id=2131898874 node_paths=PackedStringArray("main_camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.40812612)
+collision_layer = 8
+collision_mask = 0
+input_ray_pickable = false
+script = ExtResource("11_cfeic")
+main_camera = NodePath("../MainCamera")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FireExtinguisherSmokeArea" unique_id=213544634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.014302492)
+shape = SubResource("BoxShape3D_w5l26")
+debug_color = Color(0.9096292, 0.064213604, 0.68872905, 1)
+
+[connection signal="cutscene_ended" from="CanvasLayer/UIControl/IntroScene" to="." method="_on_intro_cutscene_end"]
