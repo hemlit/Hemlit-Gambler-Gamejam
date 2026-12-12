@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ysqt6c7161" path="res://Scenes/Ship3D.tscn" id="2_tdndw"]
 [ext_resource type="Script" uid="uid://bwf5stetie12q" path="res://Scenes/canvas_layer.gd" id="5_u8j7u"]
 [ext_resource type="PackedScene" uid="uid://cypwgs2bbfdve" path="res://Scenes/timer_test.tscn" id="7_rhmiw"]
+[ext_resource type="PackedScene" uid="uid://da0dst5h4egem" path="res://Scenes/Intro/intro_scene.tscn" id="7_uotjs"]
 [ext_resource type="PackedScene" uid="uid://cibki6f7kpg7u" path="res://Components/CameraPanEffectComponent.tscn" id="7_xwjbm"]
 
 [node name="Gameplay" type="Node3D" unique_id=202519321 node_paths=PackedStringArray("main_camera")]
@@ -36,9 +37,14 @@ script = ExtResource("5_u8j7u")
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=1603625800]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="IntroScene" parent="CanvasLayer/Control" unique_id=888705934 instance=ExtResource("7_uotjs")]
+layout_mode = 1
 
 [node name="timer_test" parent="CanvasLayer/Control" unique_id=609145992 instance=ExtResource("7_rhmiw")]
 layout_mode = 0

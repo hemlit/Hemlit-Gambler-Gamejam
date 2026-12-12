@@ -17,7 +17,6 @@ enum GameState {
 	PAUSED
 }
 
-
 func _ready() -> void:
 	Global.timer_finished.connect(_on_timer_finish)
 	if current_game_state == GameState.PLAYING:
@@ -43,7 +42,8 @@ func register_crank_signal(sig: Signal) -> void:
 func _on_crank() -> void:
 	if current_game_state == GameState.PLAYING:
 		print("GM crank")
-	
+
+
 func solved_level() -> void:
 	level += 1
 	print(level)

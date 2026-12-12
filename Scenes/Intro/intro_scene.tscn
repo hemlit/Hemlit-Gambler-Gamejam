@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://da0dst5h4egem"]
+
+[ext_resource type="Script" uid="uid://quqjs1wm0e5j" path="res://Scenes/UI_Helpers/texture_rect.gd" id="2_4oevi"]
+[ext_resource type="Texture2D" uid="uid://ce26du86o14fm" path="res://Art/TempCaptainArtSkip.png" id="2_486qo"]
+[ext_resource type="PackedScene" uid="uid://cyjt0tpex138c" path="res://Scenes/UI_Helpers/DialogBox.tscn" id="2_b6w43"]
+
+[node name="IntroScene" type="Control" unique_id=888705934]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogBox" parent="." unique_id=99787246 instance=ExtResource("2_b6w43")]
+layout_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1854248562]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.84000003
+anchor_top = 0.9990001
+anchor_right = 0.84000003
+anchor_bottom = 0.9990001
+offset_left = -110.67999
+offset_top = -340.35205
+offset_right = 628.31995
+offset_bottom = 793.64795
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_486qo")
+script = ExtResource("2_4oevi")

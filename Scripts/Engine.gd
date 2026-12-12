@@ -88,4 +88,3 @@ func _on_time_finish() -> void:
 
 func catch_fire_by(face: FaceEnum) -> void:
 	pass
-	

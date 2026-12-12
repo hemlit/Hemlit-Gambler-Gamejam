@@ -56,6 +56,7 @@ func generate_random_shapes(count: int) -> void:
 	for button_index in range(AVAILABLE_BUTTONS):
 		var button = shaped_buttons_collection[button_index]
 		button.shape.set_atlas_from_index(numbers[button_index])
+		button.shape.rotation.y = randi_range(0, 3) * PI / 2
 	
 	numbers.shuffle()
 	numbers.resize(count)

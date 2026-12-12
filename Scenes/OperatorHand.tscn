@@ -1,19 +1,118 @@
 [gd_scene format=3 uid="uid://q6tvr6pofcjh"]
 
 [ext_resource type="Texture2D" uid="uid://dbw32m07c311d" path="res://Art/TempOperatorHand.png" id="1_4ro86"]
+[ext_resource type="Script" uid="uid://bnajer204a0a0" path="res://Scenes/operator_hand.gd" id="1_j4j8o"]
 [ext_resource type="Script" uid="uid://pan034ahsyc7" path="res://Scripts/operator_hand.gd" id="1_k8udf"]
+[ext_resource type="AudioStream" uid="uid://cgg5qvn3hkuwi" path="res://Audio/button_click.mp3" id="3_kawf6"]
+[ext_resource type="Texture2D" uid="uid://dbn7dh4bfajkx" path="res://Art/TempOperatorHandHit.png" id="4_j6ivd"]
+
+[sub_resource type="Animation" id="Animation_j4j8o"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_4ro86")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.31, 0.31)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 50)]
+}
+
+[sub_resource type="Animation" id="Animation_enm6i"]
+resource_name = "hit"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.32, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("4_j6ivd"), ExtResource("4_j6ivd"), ExtResource("1_4ro86")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0009999999, 0.033333335, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 0.14865084, 1, 1),
+"update": 0,
+"values": [Vector2(0.3, 0.3), Vector2(0.4, 0.4), Vector2(0.3, 0.3), Vector2(0.3, 0.3)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.03333334, 0.4),
+"transitions": PackedFloat32Array(0.17075509, 0.17075509, 1),
+"update": 0,
+"values": [Vector2(0, -40), Vector2(0, 140), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0ugql"]
+_data = {
+&"RESET": SubResource("Animation_j4j8o"),
+&"hit": SubResource("Animation_enm6i")
+}
 
 [node name="OperatorHand" type="Node2D" unique_id=1906607300]
+script = ExtResource("1_j4j8o")
 
 [node name="Body" type="Marker2D" parent="." unique_id=23084209]
 position = Vector2(1003, 1084)
 
 [node name="HandGroup" type="Node2D" parent="." unique_id=1570242812 node_paths=PackedStringArray("body_marker")]
+z_index = 10
 script = ExtResource("1_k8udf")
 body_marker = NodePath("../Body")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="HandGroup" unique_id=1714428921]
+stream = ExtResource("3_kawf6")
+bus = &"Sfx"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HandGroup" unique_id=703465189]
+root_node = NodePath("../Sprite3D")
+libraries/ = SubResource("AnimationLibrary_0ugql")
+
 [node name="Sprite3D" type="Sprite2D" parent="HandGroup" unique_id=1811304772]
-scale = Vector2(0.3, 0.3)
+position = Vector2(0, 50)
+scale = Vector2(0.31, 0.31)
 texture = ExtResource("1_4ro86")
 
 [node name="Hand" type="Marker2D" parent="HandGroup" unique_id=1234142379]
