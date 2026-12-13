@@ -1,16 +1,40 @@
 [gd_scene format=3 uid="uid://rfysphdeqnav"]
 
 [ext_resource type="Script" uid="uid://6vmn8r2to1hq" path="res://Scripts/music.gd" id="1_476t3"]
-[ext_resource type="AudioStream" uid="uid://dpip22s8yd1mq" path="res://Audio/Music/jamdrum1.mp3" id="1_qxpp0"]
-[ext_resource type="AudioStream" uid="uid://d2ml1ykvjr65i" path="res://Audio/Music/jambass1.mp3" id="2_476t3"]
 [ext_resource type="AudioStream" uid="uid://ccgunqooo7cl8" path="res://Audio/cymbal.wav" id="2_vi5kw"]
+[ext_resource type="AudioStream" uid="uid://brut5rtcqhvmc" path="res://Audio/Music/(level1)bass1.mp3" id="3_ckt5d"]
+[ext_resource type="AudioStream" uid="uid://ch1mr7fd20tue" path="res://Audio/Music/(level2)drums1.mp3" id="4_c63kx"]
+[ext_resource type="AudioStream" uid="uid://gtkhq1fghq8k" path="res://Audio/Music/(level3)guitar1.mp3" id="5_dhgrt"]
+[ext_resource type="AudioStream" uid="uid://cy70irsmqdfqb" path="res://Audio/Music/(level4)drum2.mp3" id="6_dy106"]
+[ext_resource type="AudioStream" uid="uid://cxjpa0rj3y42l" path="res://Audio/Music/(level5)banjo1.mp3" id="7_8udqw"]
+[ext_resource type="AudioStream" uid="uid://dttljal8icfp0" path="res://Audio/Music/(level6)bass2.mp3" id="8_xyp0b"]
+[ext_resource type="AudioStream" uid="uid://oahtwiuwq7e2" path="res://Audio/Music/(level7)drum3.mp3" id="9_ppyxp"]
+[ext_resource type="AudioStream" uid="uid://bfd3l2npbhb55" path="res://Audio/Music/(level8)banjo2.mp3" id="10_05iyr"]
+[ext_resource type="AudioStream" uid="uid://dpspohpnywsff" path="res://Audio/Music/(level9)drum4.mp3" id="11_n5edn"]
+[ext_resource type="AudioStream" uid="uid://cbh14s2cbi1ko" path="res://Audio/Music/(level10)guitar2.mp3" id="12_3luj1"]
 
 [sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_5qwf7"]
-stream_count = 2
-stream_0/stream = ExtResource("1_qxpp0")
-stream_0/volume = 0.0
-stream_1/stream = ExtResource("2_476t3")
-stream_1/volume = 0.0
+stream_count = 10
+stream_0/stream = ExtResource("3_ckt5d")
+stream_0/volume = -60.0
+stream_1/stream = ExtResource("4_c63kx")
+stream_1/volume = -60.0
+stream_2/stream = ExtResource("5_dhgrt")
+stream_2/volume = -60.0
+stream_3/stream = ExtResource("6_dy106")
+stream_3/volume = -60.0
+stream_4/stream = ExtResource("7_8udqw")
+stream_4/volume = -60.0
+stream_5/stream = ExtResource("8_xyp0b")
+stream_5/volume = -60.0
+stream_6/stream = ExtResource("9_ppyxp")
+stream_6/volume = -60.0
+stream_7/stream = ExtResource("10_05iyr")
+stream_7/volume = -60.0
+stream_8/stream = ExtResource("11_n5edn")
+stream_8/volume = 0.0
+stream_9/stream = ExtResource("12_3luj1")
+stream_9/volume = -60.0
 
 [node name="Music" type="Node" unique_id=1557329813]
 script = ExtResource("1_476t3")

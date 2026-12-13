@@ -25,8 +25,6 @@ var marker_direction: HandDirection = HandDirection.RIGHT
 var marker_velocity: float = 0.6
 var marker_size: float
 
-const MARKER_MAX_VELOCITY = 1.1
-const HAND_MAX_VELOCITY = 1.7
 const MINIMUM_COORD_SECONDS = 2
 var hand_velocity: float = 0.5
 
@@ -41,9 +39,8 @@ func _ready() -> void:
 	for led in leds:
 		led.turn_off()
 	screen_size = screen.mesh.get_aabb().size.x
-	marker_size = 1.2
-	set_marker_size(marker_size)
 	marker_screen.position.x = 0
+	reset_face()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -80,7 +77,7 @@ func opposite_direction(direction: HandDirection) -> HandDirection:
 			
 
 func _on_slider_knob_recalculated(value: float) -> void:
-	hand_velocity = HAND_MAX_VELOCITY * value
+	hand_velocity = LevelManager.RadioTopHandMaxVelocity() * value
 
 
 func is_solved() -> bool:
@@ -100,14 +97,12 @@ func reset_counter() -> void:
 	coordinated_seconds = 0
 	hand_is_inside = false
 
+
+func reset_face() -> void:
+	reset_with_level(-1)
 func reset_with_level(level: int) -> void:
-	var new_size = randf_range(0.8, 1.2)
-	var new_velocity = randf_range(0.2, MARKER_MAX_VELOCITY - 0.5)
-	if level > 5:
-		new_size = randf_range(0.2, 0.5)
-		new_velocity = randf_range(0.5, MARKER_MAX_VELOCITY)
-	if level > 3:
-		new_size = randf_range(0.6, 0.8)
+	var new_size = LevelManager.RadioTopMarkerNewSize()
+	var new_velocity = LevelManager.RadioTopMarkerNewVelocity()
 	
 	marker_velocity = new_velocity
 	set_marker_size(new_size)

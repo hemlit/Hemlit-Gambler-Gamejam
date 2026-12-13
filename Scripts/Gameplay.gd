@@ -3,6 +3,7 @@ extends Node3D
 const outro_lost_cutscene_scn = preload("res://Scenes/Cutscenes/outro_lose_scene.tscn") 
 const screen_fire_ext_tscn = preload("res://Scenes/screen_fire_ext.tscn")
 const outro_win_cutscene_scn = preload("res://Scenes/Cutscenes/outro_win_scene.tscn") 
+const timer_bonus_man_tscn = preload("res://Scenes/Interactables/timer_bonus.tscn")
 
 
 @onready var engine: EngineClass = $Engine
@@ -147,3 +148,16 @@ func overheat_animation() -> void:
 	tween.tween_method(RenderingServer.set_default_clear_color, Color("ad4e46ff"), Color("#061649"), 0.75)
 	tween.play()
 	
+func spawn_timer_man_particle() -> void:
+	var time = LevelManager.TimerManSeconds()
+	if time == 0:
+		return
+	var timer_man = timer_bonus_man_tscn.instantiate()
+	timer_man.position = get_viewport().get_mouse_position()
+	timer_man.position.y = get_viewport().get_visible_rect().size.y / 2
+	timer_man.initialize(time)
+	canvas_layer.add_child(timer_man)
+	
+
+func increment_music_track() -> void:
+	music_manager.set_track_enabled(game_manager.level, true)

@@ -7,7 +7,7 @@ signal timer_finished
 @export var default_time: float = 300.0
 @onready var time_left: float = default_time
 
-const DEBUG = false
+const DEBUG = true
 
 var running := false
 const UNIQUE_SHAPE_COUNT = 18
@@ -35,3 +35,6 @@ func stop_timer(reset := false) -> void:
 	running = false
 	if reset:
 		time_left = default_time
+
+func add_time(s: int) -> void:
+	time_left += s

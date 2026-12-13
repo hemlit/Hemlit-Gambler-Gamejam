@@ -108,6 +108,7 @@ func on_crank() -> void:
 	
 	var all_solved = faces_collection.all(func(x): return x.is_solved())
 	if all_solved:
+		
 		game_manager.solved_level()
 	
 func reset_faces() -> void:

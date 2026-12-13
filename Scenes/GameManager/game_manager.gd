@@ -53,9 +53,11 @@ func _on_crank() -> void:
 
 
 func solved_level() -> void:
+	gameplay_scn_instance.spawn_timer_man_particle()
 	level += 1
 	print("Current level: %s" % [level])
 	gameplay_scn_instance.reset_faces()
+	gameplay_scn_instance.increment_music_track()
 	
 	if level == MAX_LEVEL:
 		Global.stop_timer()
@@ -77,3 +79,4 @@ func fire_ext_picked_up() -> void:
 	
 func burn_trying_to_crank() -> void:
 	gameplay_scn_instance.overheat_animation()
+	

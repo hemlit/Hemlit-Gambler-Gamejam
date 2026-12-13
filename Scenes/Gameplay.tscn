@@ -212,7 +212,7 @@ mouse_filter = 2
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/UIControl/FireAnim" unique_id=772794046]
 position = Vector2(132, 749)
 sprite_frames = ExtResource("11_w5l26")
-frame_progress = 0.5893121
+frame_progress = 0.31532735
 offset = Vector2(0, -242)
 script = ExtResource("12_7wr7o")
 
