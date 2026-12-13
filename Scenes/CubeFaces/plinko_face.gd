@@ -45,7 +45,7 @@ func _on_button_interacted() -> void:
 	
 	is_solved_flag = false
 
-func reset_with_level(level: int) -> void:
+func reset_face() -> void:
 	for led in leds:
 		led.turn_off()
 	is_solved_flag = false

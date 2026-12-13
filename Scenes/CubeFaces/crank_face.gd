@@ -19,5 +19,5 @@ func is_solved() -> bool:
 	return true
 	
 
-func reset_with_level(level: int) -> void:
-	screen_display_text.text = str(level)
+func reset_face() -> void:
+	screen_display_text.text = str(LevelManager.game_manager.level)

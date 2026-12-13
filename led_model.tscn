@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://c8ivxqsqjbdja"]
+
+[ext_resource type="PackedScene" uid="uid://becfoyax70oke" path="res://Art/Models/led_model.glb" id="1_3faci"]
+
+[node name="led_model" unique_id=485560467 instance=ExtResource("1_3faci")]

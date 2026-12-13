@@ -1,31 +1,24 @@
 [gd_scene format=3 uid="uid://c3idwy24sr4lx"]
 
 [ext_resource type="Script" uid="uid://cqjiy4kids57c" path="res://Scenes/Interactables/slider.gd" id="1_8htxe"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_ki88q"]
-size = Vector3(1, 0.33, 0.66)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mofsa"]
-albedo_color = Color(0.9998042, 0.7048648, 0.5679627, 1)
+[ext_resource type="PackedScene" uid="uid://dnjppwrj56p0d" path="res://Art/Models/slider_model.glb" id="2_ku4ws"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ki88q"]
-size = Vector3(1.1, 0.391, 0.88)
+size = Vector3(2.058838, 0.92352736, 1.5048828)
 
 [node name="Slider" type="Node3D" unique_id=1922829908]
 script = ExtResource("1_8htxe")
 
 [node name="SliderPositionMarker" type="Marker3D" parent="." unique_id=1699380179]
 
-[node name="BlockModel" type="Node3D" parent="SliderPositionMarker" unique_id=681630977]
+[node name="Knob" type="Area3D" parent="SliderPositionMarker" unique_id=1475079049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10117326, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="SliderPositionMarker/BlockModel" unique_id=1445384991]
-mesh = SubResource("BoxMesh_ki88q")
-surface_material_override/0 = SubResource("StandardMaterial3D_mofsa")
-
-[node name="Knob" type="Area3D" parent="SliderPositionMarker/BlockModel" unique_id=1475079049]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10117325, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SliderPositionMarker/BlockModel/Knob" unique_id=1995494501]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SliderPositionMarker/Knob" unique_id=1995494501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26626366, 0)
 shape = SubResource("BoxShape3D_ki88q")
 
-[connection signal="input_event" from="SliderPositionMarker/BlockModel/Knob" to="." method="_on_knob_input_event"]
+[node name="BlockModel" parent="SliderPositionMarker" unique_id=770887826 instance=ExtResource("2_ku4ws")]
+transform = Transform3D(-1.9670125e-08, 0, -0.45, 0, 0.45, 0, 0.45, 0, -1.9670125e-08, 0, 0, 0)
+
+[connection signal="input_event" from="SliderPositionMarker/Knob" to="." method="_on_knob_input_event"]

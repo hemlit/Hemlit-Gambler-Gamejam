@@ -6,7 +6,7 @@ var game_manager: GameManager
 # Fire Spawner
 func FireQuantity() -> int:
 	match game_manager.level:
-		0:
+		0, 1:
 			return 0
 		_:
 			return 1
@@ -23,7 +23,7 @@ func FireScheduleInterval() -> float:
 
 			
 func FireSecondsToLive() -> float:
-	return 0.7
+	return 0.56
 	
 
 # Mole Face
@@ -78,12 +78,12 @@ func RadioTopHandMaxVelocity() -> float:
 	return 2
 
 func RadioTopMarkerMaxVelocity() -> float:
-	return 1.7
+	return 1.6
 
 func RadioTopMarkerNewVelocity() -> float:
 	match game_manager.level:
 		0, 1, 2:
-			return randf_range(0.2,  LevelManager.RadioTopMarkerMaxVelocity() - 0.5)
+			return randf_range(0.2,  LevelManager.RadioTopMarkerMaxVelocity() - 0.7)
 		3, 4, 5:
 			return randf_range(0.6, 0.8)
 		_:
@@ -94,18 +94,36 @@ func RadioTopMarkerNewSize() -> float:
 		0, 1, 2:
 			return randf_range(0.8, 1.2)
 		3, 4, 5:
-			return randf_range(0.2, 0.5)
+			return randf_range(0.5, 0.7)
 		_:
-			return randf_range(0.18, 0.4)
+			return randf_range(0.4, 0.5)
 	
+
+
+# Shapes face
+
 
 
 		
 func TimerManSeconds() -> float:
 	match game_manager.level:
-		0, 1, 11:
+		0, 1, 3, 9, 11:
 			return 0
-		2, 3, 4:
+		2, 4:
 			return 15
+		6: 
+			return 45
 		_:
 			return 30
+			
+
+
+func ShapesQuantityOfShapes() -> int:
+	match game_manager.level:
+		0, 1, 2, 3:
+			return randi_range(3,4)
+		4, 5, 6, 7, 8:
+			return randi_range(3, 5)
+		_:
+			return randi_range(4, 6)
+			

@@ -5,6 +5,11 @@ const MARKERS_SIZE: int = 6
 @onready var markers = $FaceMarkers.get_children() as Array[Marker3D]
 @onready var faces_collection = $Faces.get_children()
 @onready var fire_spawner_collection = $FireSpawner
+@onready var crank_sound_stream = $Faces/CrankFace/CrankSoundStream
+@onready var easter_egg_sprite = $Backface/EasterEggSprite
+
+
+@export var easter_egg_textures: Array[Texture2D]
 
 const fire_tscn = preload("res://Scenes/Interactables/fire.tscn")
 
@@ -13,7 +18,7 @@ var game_manager: GameManager
 var target_rotation: Vector3 = Vector3(0, 0, 0)
 var is_rotating: bool = false
 var current_face_orientation: FaceOrientation = FaceOrientation.FRONT
-
+var reset_interactions = 0
 var fire_spawn_timer: Timer
 
 enum FaceOrientation {
@@ -104,16 +109,19 @@ func rotate_engine(h: float, v: float) -> void:
 func on_crank() -> void:
 	if Global.DEBUG:
 		game_manager.solved_level()
+		crank_sound_stream.pitch_scale = randf_range(0.9, 1.1)
+		crank_sound_stream.play()
+		
 		return
 	
 	var all_solved = faces_collection.all(func(x): return x.is_solved())
 	if all_solved:
-		
+		crank_sound_stream.play()
 		game_manager.solved_level()
 	
 func reset_faces() -> void:
 	for face in faces_collection:
-		face.reset_with_level(game_manager.level)
+		face.reset_face()
 		
 		
 func _on_time_finish() -> void:
@@ -142,7 +150,7 @@ func spawn_fire(count: int) -> void:
 		var fire_instance = fire_tscn.instantiate()
 		var dw = randf_range(-0.5, 0.5)
 		var dh = randf_range(-0.5, 0.5)
-		var surf_vector = marker.position * 0.62
+		var surf_vector = marker.position * 0.63
 		if marker.position.x != 0.0:
 			fire_instance.position = surf_vector + Vector3(0, dw, dh)
 		if marker.position.y != 0.0:
@@ -155,3 +163,16 @@ func spawn_fire(count: int) -> void:
 func burn_trying_to_crank() -> void:
 	game_manager.burn_trying_to_crank()
 	
+	
+
+func _on_reset_button_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	set_handle_rotation_from_outside(false)
+	if event.is_action_pressed("interact"):
+		reset_interactions += 1
+		if reset_interactions == 10:
+			Global.time_left = 0.1
+			
+		
+
+func generate_random_backface() -> void:
+	easter_egg_sprite.texture = easter_egg_textures.pick_random()

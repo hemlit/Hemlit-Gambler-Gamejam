@@ -13,6 +13,8 @@
 [ext_resource type="Script" uid="uid://bau58gk3f1aol" path="res://Scenes/fire_extinguisher_smoke_area.gd" id="11_cfeic"]
 [ext_resource type="SpriteFrames" uid="uid://dqjpx6admgrf0" path="res://Resources/fire_spritesheet.tres" id="11_w5l26"]
 [ext_resource type="Script" uid="uid://gyo07m5yukx" path="res://Scenes/animated_sprite_2d.gd" id="12_7wr7o"]
+[ext_resource type="AudioStream" uid="uid://do1kf4cx8sbux" path="res://Audio/bubble_pop.mp3" id="14_5klrq"]
+[ext_resource type="AudioStream" uid="uid://svqjld065rmg" path="res://Audio/burnsfx.mp3" id="15_2aia5"]
 
 [sub_resource type="Animation" id="Animation_5klrq"]
 length = 0.001
@@ -160,6 +162,11 @@ _data = {
 [sub_resource type="BoxShape3D" id="BoxShape3D_w5l26"]
 size = Vector3(0.3, 0.3, 0.31039795)
 
+[sub_resource type="Environment" id="Environment_7wr7o"]
+background_energy_multiplier = 2.82
+ambient_light_color = Color(0.5705951, 0.491925, 0.6420215, 1)
+ambient_light_energy = 3.72
+
 [node name="Gameplay" type="Node3D" unique_id=202519321 node_paths=PackedStringArray("main_camera")]
 script = ExtResource("1_r5ka5")
 main_camera = NodePath("MainCamera")
@@ -181,7 +188,7 @@ current = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.4652381)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1774276037]
-transform = Transform3D(0.9771157, -0.1259005, 0.17144676, 0, 0.8060172, 0.59189206, -0.21270855, -0.578347, 0.7875721, 0, 0.8533319, 0)
+transform = Transform3D(0.9791113, -0.12034629, 0.16388327, -2.1344647e-08, 0.80601734, 0.59189224, -0.2033248, -0.57952833, 0.7891805, 0, 1.5029826, 1.1518991)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=748867446]
 script = ExtResource("5_u8j7u")
@@ -271,5 +278,16 @@ main_camera = NodePath("../MainCamera")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.014302492)
 shape = SubResource("BoxShape3D_w5l26")
 debug_color = Color(0.9096292, 0.064213604, 0.68872905, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=471683301]
+environment = SubResource("Environment_7wr7o")
+
+[node name="FireExtPop" type="AudioStreamPlayer" parent="." unique_id=102800639]
+stream = ExtResource("14_5klrq")
+volume_db = -7.0
+
+[node name="BurnSound" type="AudioStreamPlayer" parent="." unique_id=4187398]
+stream = ExtResource("15_2aia5")
+volume_db = 0.1
 
 [connection signal="cutscene_ended" from="CanvasLayer/UIControl/IntroScene" to="." method="_on_intro_cutscene_end"]

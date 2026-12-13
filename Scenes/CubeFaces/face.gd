@@ -9,5 +9,5 @@ func is_solved() -> bool:
 	assert(false, "Subclass Responsibility")
 	return false
 
-func reset_with_level(level: int) -> void:
+func reset_face() -> void:
 	assert(false, "Subclass Responsibility")

@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b261isrsgf8gj" path="res://Art/clock_man.png" id="1_kxlys"]
 [ext_resource type="Script" uid="uid://dhifdxvoslv5r" path="res://Scenes/Interactables/timer_bonus.gd" id="1_wy5tr"]
+[ext_resource type="AudioStream" uid="uid://c20gu73b4ntjn" path="res://extratime.mp3" id="3_jcn3n"]
 
 [sub_resource type="Animation" id="Animation_wy5tr"]
 length = 0.001
@@ -136,3 +137,7 @@ vertical_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=664772474]
 libraries/ = SubResource("AnimationLibrary_q843a")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=616011493]
+stream = ExtResource("3_jcn3n")
+bus = &"Sfx"

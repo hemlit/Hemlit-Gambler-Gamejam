@@ -47,6 +47,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if coordinated_seconds > MINIMUM_COORD_SECONDS:
 		is_solved_flag = true
+		hand_direction = marker_direction
 		for led in leds:
 			led.turn_on()
 	else:
@@ -99,8 +100,6 @@ func reset_counter() -> void:
 
 
 func reset_face() -> void:
-	reset_with_level(-1)
-func reset_with_level(level: int) -> void:
 	var new_size = LevelManager.RadioTopMarkerNewSize()
 	var new_velocity = LevelManager.RadioTopMarkerNewVelocity()
 	

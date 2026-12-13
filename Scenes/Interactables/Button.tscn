@@ -5,7 +5,109 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_uj4k4"]
 size = Vector3(0.2, 0.1, 0.2)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kyh13"]
+albedo_color = Color(0.72833043, 0.49103492, 0, 1)
+metallic_specular = 0.0
+emission_enabled = true
+emission = Color(0.8027507, 0.61382115, 0.3130591, 1)
+emission_energy_multiplier = 0.37
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_ki88q"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_csmeu"]
+albedo_color = Color(0.027564572, 0.1816496, 0.16743776, 1)
+metallic_specular = 0.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_p06tn"]
+top_radius = 0.6
+bottom_radius = 0.6
+height = 1.0
+
+[sub_resource type="Animation" id="Animation_p06tn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TempButtonModel:material_override:emission")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.8027507, 0.61382115, 0.3130591, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TempButtonModel:material_override:emission_energy_multiplier")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.37]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TempButtonModel:material_override:albedo_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.72833043, 0.49103492, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_csmeu"]
+resource_name = "button_glow"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TempButtonModel:material_override:emission")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.8027507, 0.61382115, 0.3130591, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TempButtonModel:material_override:emission_energy_multiplier")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.22, 2.39, 3.89, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.5, 0.0, 0.75, 0.0, 0.5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TempButtonModel:material_override:albedo_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.66, 3.77, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.72833043, 0.49103492, 0, 1), Color(0.58025604, 0.3566009, 0.13199192, 1), Color(0.6691635, 0.34742737, 0.13462898, 1), Color(0.72833043, 0.49103492, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rygta"]
+_data = {
+&"RESET": SubResource("Animation_p06tn"),
+&"button_glow": SubResource("Animation_csmeu")
+}
 
 [node name="Button" type="Area3D" unique_id=817920682]
 script = ExtResource("1_p06tn")
@@ -16,4 +118,13 @@ shape = SubResource("BoxShape3D_uj4k4")
 
 [node name="TempButtonModel" type="MeshInstance3D" parent="." unique_id=303808097]
 transform = Transform3D(0.2, 0, 0, 0, 0.022, 0, 0, 0, 0.2, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_kyh13")
 mesh = SubResource("CylinderMesh_ki88q")
+
+[node name="TempButtonModel2" type="MeshInstance3D" parent="." unique_id=401937194]
+transform = Transform3D(0.2, 0, 0, 0, 0.022, 0, 0, 0, 0.2, 0, -0.019214556, 0)
+material_override = SubResource("StandardMaterial3D_csmeu")
+mesh = SubResource("CylinderMesh_p06tn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1592977225]
+libraries/ = SubResource("AnimationLibrary_rygta")

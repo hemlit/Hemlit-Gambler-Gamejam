@@ -46,10 +46,8 @@ func set_danger_area_size_and_position(size: float) -> void:
 	var collision_shape = danger_screen.get_child(0).get_node("CollisionShape3D") as CollisionShape3D
 	collision_shape.shape.size.x = size
 	
-func reset_face() -> void:
-	reset_with_level(-1)
 	
-func reset_with_level(UNUSED: int) -> void:
+func reset_face() -> void:
 	for led in leds:
 		led.turn_off()
 		

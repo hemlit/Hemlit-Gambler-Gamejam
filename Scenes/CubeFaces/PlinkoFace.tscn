@@ -3,12 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://behspprtxtcsu" path="res://Scenes/CubeFaces/Plinko.tscn" id="1_547qa"]
 [ext_resource type="Script" uid="uid://dogbxvp7vljcf" path="res://Scenes/CubeFaces/plinko_face.gd" id="1_hd782"]
 [ext_resource type="PackedScene" uid="uid://cx4rmn5kasriq" path="res://Scenes/Interactables/Button.tscn" id="2_bnyel"]
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_ki88q"]
-top_radius = 0.10253906
-bottom_radius = 0.10253906
-height = 0.01
-radial_segments = 16
+[ext_resource type="Texture2D" uid="uid://bbqgs2ltxugnb" path="res://Art/fire-ext-warning.png" id="4_y2efx"]
 
 [node name="PlinkoFace" type="Node3D" unique_id=1725515946]
 script = ExtResource("1_hd782")
@@ -20,15 +15,11 @@ action_type = &"interact"
 [node name="Plinko" parent="." unique_id=868746903 instance=ExtResource("1_547qa")]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.0018402934, 2.9802322e-08, 2.7358532e-05)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=946134954]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44149086, 0.47163776, 0.0032219514)
-mesh = SubResource("CylinderMesh_ki88q")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1951346746]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44149086, -0.20832236, 0.0032219514)
-mesh = SubResource("CylinderMesh_ki88q")
-
 [node name="FireExtinguisherSpawnMarker" type="Marker3D" parent="." unique_id=587694434]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44423673, 0.13417551, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5140954, 0.18083423, 0.045699134)
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=63549904]
+transform = Transform3D(0.19882041, -0.037103675, -0.03344784, 0.043214846, 0.1966043, 0.03878425, 0.025058296, -0.044666074, 0.19849943, 0.22015968, -0.03212922, 0.06858757)
+texture = ExtResource("4_y2efx")
 
 [connection signal="interacted" from="Button" to="." method="_on_button_interacted"]

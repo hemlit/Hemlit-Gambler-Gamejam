@@ -26,5 +26,5 @@ func _ready() -> void:
 	model.material_override = mat
 
 func play_sound() -> void:
-	sound_scape.pitch_scale = randf_range(0.97, 1.03)
+	sound_scape.pitch_scale = randf_range(0.95, 1.05)
 	sound_scape.play()

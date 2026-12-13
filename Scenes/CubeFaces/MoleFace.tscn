@@ -136,12 +136,12 @@ material_override = SubResource("StandardMaterial3D_kp7sr")
 mesh = SubResource("CylinderMesh_mjbke")
 
 [node name="BaseScreen" type="MeshInstance3D" parent="." unique_id=1914165413]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2954214, 0.0040060803, 0.6403758)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2954214, 0.049461678, 0.67194223)
 mesh = SubResource("PlaneMesh_ki88q")
 surface_material_override/0 = SubResource("StandardMaterial3D_ch1iv")
 
 [node name="DangerScreen" type="MeshInstance3D" parent="." unique_id=958227752]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2954214, 0.0050925463, 0.6403758)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2954214, 0.050548144, 0.67194223)
 mesh = SubResource("PlaneMesh_ch1iv")
 surface_material_override/0 = SubResource("StandardMaterial3D_07urg")
 
@@ -152,7 +152,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.013819307, 0)
 shape = SubResource("BoxShape3D_ki88q")
 
 [node name="Hand" type="MeshInstance3D" parent="." unique_id=1773171073]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2954214, 0.00635333, 0.65047854)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2954214, 0.051808927, 0.682045)
 mesh = SubResource("PlaneMesh_mjbke")
 surface_material_override/0 = SubResource("StandardMaterial3D_uj4k4")
 

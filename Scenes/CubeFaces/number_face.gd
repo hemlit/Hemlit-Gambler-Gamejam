@@ -23,24 +23,20 @@ func _ready() -> void:
 		var button: ShapedButton = node as ShapedButton
 		shaped_buttons_collection.append(button)
 		button.interacted.connect(_on_button_change)
-	reset_with_level(0)
+	reset_face()
 
 
 func is_solved() -> bool:
 	return solved_flag
 
 
-func reset_with_level(level: int) -> void:
+func reset_face() -> void:
 	solved_flag = false
 	turn_leds_off()
 	for child in screen_shapes_collection.get_children():
 		child.queue_free()
 	
-	var shape_count = 3 
-	if level > 8:
-		shape_count = randi_range(6, 7)
-	if level > 4:
-		shape_count = randi_range(4, 5)
+	var shape_count = LevelManager.ShapesQuantityOfShapes()
 		
 	generate_random_shapes(shape_count)
 		

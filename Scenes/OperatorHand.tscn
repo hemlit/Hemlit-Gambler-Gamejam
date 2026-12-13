@@ -4,9 +4,10 @@
 [ext_resource type="Script" uid="uid://bnajer204a0a0" path="res://Scenes/operator_hand.gd" id="1_j4j8o"]
 [ext_resource type="Script" uid="uid://pan034ahsyc7" path="res://Scripts/operator_hand.gd" id="1_k8udf"]
 [ext_resource type="AudioStream" uid="uid://cgg5qvn3hkuwi" path="res://Audio/button_click.mp3" id="3_kawf6"]
+[ext_resource type="AudioStream" uid="uid://do1kf4cx8sbux" path="res://Audio/bubble_pop.mp3" id="3_x51og"]
 [ext_resource type="Texture2D" uid="uid://dbn7dh4bfajkx" path="res://Art/TempOperatorHandHit.png" id="4_j6ivd"]
 [ext_resource type="Texture2D" uid="uid://cvncl2jvdtptu" path="res://Art/FireExtLiquid.png" id="6_0ugql"]
-[ext_resource type="Texture2D" uid="uid://dtiv5nxf2nb1" path="res://Art/FireExtinguisherPlaceholder.png" id="6_enm6i"]
+[ext_resource type="Texture2D" uid="uid://brkdpebqjdas5" path="res://Art/FireExtinguisherShoot.png" id="7_vsifg"]
 [ext_resource type="AudioStream" uid="uid://dvy24xl1kb0mc" path="res://Audio/fire_ext.wav" id="8_vsifg"]
 
 [sub_resource type="Animation" id="Animation_j4j8o"]
@@ -107,6 +108,10 @@ body_marker = NodePath("../Body")
 smoke_left = NodePath("Hand/SmokeLeft")
 smoke_right = NodePath("Hand/SmokeRight")
 
+[node name="DropSound" type="AudioStreamPlayer" parent="HandGroup" unique_id=14222143]
+stream = ExtResource("3_x51og")
+volume_db = -7.0
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="HandGroup" unique_id=1714428921]
 stream = ExtResource("3_kawf6")
 bus = &"Sfx"
@@ -125,19 +130,19 @@ texture = ExtResource("1_4ro86")
 position = Vector2(0, -566)
 
 [node name="SmokeLeft" type="Sprite2D" parent="HandGroup/Hand" unique_id=1425057329]
-position = Vector2(-35, -28)
+position = Vector2(-42, -38)
 texture = ExtResource("6_0ugql")
 
 [node name="SmokeRight" type="Sprite2D" parent="HandGroup/Hand" unique_id=830579219]
+position = Vector2(-2, -2)
 scale = Vector2(0.7368421, 0.73157895)
 texture = ExtResource("6_0ugql")
 
 [node name="FireExtSprite" type="Sprite2D" parent="HandGroup/Hand" unique_id=819293083]
-visible = false
-position = Vector2(0, 25)
+position = Vector2(4, 35)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("6_enm6i")
-offset = Vector2(0, 238)
+texture = ExtResource("7_vsifg")
+offset = Vector2(-18, 142)
 
 [node name="FireExtSound" type="AudioStreamPlayer2D" parent="HandGroup/Hand" unique_id=216424953]
 stream = ExtResource("8_vsifg")

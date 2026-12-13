@@ -7,10 +7,10 @@ signal timer_finished
 @export var default_time: float = 300.0
 @onready var time_left: float = default_time
 
-const DEBUG = true
+const DEBUG = false
 
 var running := false
-const UNIQUE_SHAPE_COUNT = 18
+const UNIQUE_SHAPE_COUNT = 24
 
 func _ready() -> void:
 	pass

@@ -4,12 +4,34 @@
 [ext_resource type="Script" uid="uid://befq3wf2h4lfh" path="res://Scenes/CubeFaces/plinko.gd" id="1_udn5b"]
 [ext_resource type="Script" uid="uid://vdhjqfbrw8f7" path="res://Scenes/CubeFaces/plinko_simulator_listener.gd" id="2_yu5kj"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dwa2h"]
+albedo_color = Color(0.90828633, 0.6273484, 0.20165074, 1)
+metallic = 1.0
+metallic_specular = 0.75
+emission_enabled = true
+emission = Color(0.81, 0.54, 0.16199999, 1)
+emission_energy_multiplier = 0.23
+
 [sub_resource type="SphereMesh" id="SphereMesh_ki88q"]
+material = SubResource("StandardMaterial3D_dwa2h")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_csmeu"]
+albedo_color = Color(0.0113133155, 0.039783336, 0.0076002353, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_tscdk"]
+material = SubResource("StandardMaterial3D_csmeu")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_31a3g"]
+albedo_color = Color(0.060920574, 0.26530558, 0.25423476, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_yu5kj"]
 size = Vector3(3, 0.5, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0q4ti"]
+albedo_color = Color(6.497651e-07, 0.37497413, 0.3463174, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s7vc4"]
+albedo_color = Color(0.32549536, 0.6274381, 0.6287603, 1)
 
 [node name="Plinko" type="Node3D" unique_id=868746903]
 script = ExtResource("1_udn5b")
@@ -90,14 +112,17 @@ mesh = SubResource("CylinderMesh_tscdk")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Map" unique_id=1050939624]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_31a3g")
 mesh = SubResource("BoxMesh_yu5kj")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Map" unique_id=146923209]
 transform = Transform3D(0.1638304, 0.11471528, 0, -0.11471528, 0.1638304, 0, 0, 0, 0.2, -0.5181712, 0.16347608, 0)
+material_override = SubResource("StandardMaterial3D_0q4ti")
 mesh = SubResource("BoxMesh_yu5kj")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="Map" unique_id=1774928954]
 transform = Transform3D(0.1638304, -0.11471528, 0, 0.11471528, 0.1638304, 0, 0, 0, 0.2, 0.518, 0.163, 0)
 mesh = SubResource("BoxMesh_yu5kj")
+surface_material_override/0 = SubResource("StandardMaterial3D_s7vc4")
 
 [connection signal="simulated" from="SubViewport/Simulator" to="FaceSimulatorListener" method="_on_simulator_simulated"]

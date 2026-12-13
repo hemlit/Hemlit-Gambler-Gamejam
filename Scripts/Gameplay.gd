@@ -12,7 +12,8 @@ const timer_bonus_man_tscn = preload("res://Scenes/Interactables/timer_bonus.tsc
 
 @onready var music_manager: MusicManager = $Music
 @onready var fire_ext_smoke_area = $FireExtinguisherSmokeArea
-
+@onready var fire_ext_pop_stream = $FireExtPop
+@onready var burn_sound_stream = $BurnSound
 
 var game_manager: GameManager
 
@@ -35,15 +36,18 @@ func initialize(gm: GameManager) -> void:
 
 func _on_time_finish() -> void:
 	disable_engine_rotation_control()
-	#ui_control_node.get_node("CountdownTimer").queue_free()
+	
 	var timer: Timer = Timer.new()
 	timer.one_shot = true
 	timer.wait_time = 3
 	timer.timeout.connect(_move_and_reset)
 	add_child(timer)
 	timer.start()
+	music_manager.stop_with_ease(2.9)
 	
 func _move_and_reset() -> void:
+	music_manager.stop()
+	music_manager.reset()
 	engine.target_rotation = Vector3(0, 0, 0)
 	var tween := create_tween()
 	tween.set_trans(Tween.TRANS_SINE)
@@ -105,7 +109,7 @@ func _input(event: InputEvent) -> void:
 	
 func stop_game() -> void:
 	engine.disable_engine_interactions()
-	music_manager.stop_with_ease()
+	music_manager.stop_with_ease(1)
 	countdown_timer.get_node("AnimationPlayer").play("timer_go_up")
 
 func reset_faces() -> void:
@@ -117,9 +121,10 @@ func interacted_with_environment() -> void:
 func _on_intro_cutscene_end() -> void:
 	game_manager.start_game()
 	Global.start_timer()
+	music_manager.reset()
 	music_manager.play()
 	countdown_timer.get_node("AnimationPlayer").play("timer_go_down")
-	
+	engine.generate_random_backface()
 	
 func spawn_extinguisher_item_on_screen() -> void:
 	var fire_ext = screen_fire_ext_tscn.instantiate()
@@ -142,6 +147,7 @@ func fire_ext_droped() -> void:
 @onready var fire_anim_player = $CanvasLayer/UIControl/FireAnim/FireAnimPlayer
 
 func overheat_animation() -> void:
+	burn_sound_stream.play()
 	fire_anim_player.play("fire_spread")
 	var tween = create_tween()
 	tween.tween_method(RenderingServer.set_default_clear_color, Color("#061649"), Color("ad4e46ff"), 0.75)
@@ -161,3 +167,6 @@ func spawn_timer_man_particle() -> void:
 
 func increment_music_track() -> void:
 	music_manager.set_track_enabled(game_manager.level, true)
+	
+func play_fire_ext_pop_sound() -> void:
+	fire_ext_pop_stream.play()

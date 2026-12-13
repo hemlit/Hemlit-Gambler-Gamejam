@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://fpsitnmy7rvl"]
 
 [ext_resource type="Script" uid="uid://x24gpqunw3mk" path="res://Scripts/fire_extinguisher.gd" id="1_2785t"]
-[ext_resource type="Texture2D" uid="uid://dtiv5nxf2nb1" path="res://Art/FireExtinguisherPlaceholder.png" id="1_oll2b"]
+[ext_resource type="Texture2D" uid="uid://diuo43gj8x2yd" path="res://Art/FireExtinguisherIdle.png" id="2_2785t"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oll2b"]
 size = Vector3(0.23925781, 0.53222656, 0.17871094)
@@ -11,7 +11,7 @@ script = ExtResource("1_2785t")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1515177143]
 transform = Transform3D(0.09, 0, 0, 0, 0.09, 0, 0, 0, 0.09, -0.011922121, -2.3841858e-07, 0.0065140724)
-texture = ExtResource("1_oll2b")
+texture = ExtResource("2_2785t")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1157664768]
 

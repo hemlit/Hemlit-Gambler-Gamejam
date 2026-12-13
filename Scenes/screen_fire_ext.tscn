@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bv2drnjn0xtv6"]
 
-[ext_resource type="Texture2D" uid="uid://dtiv5nxf2nb1" path="res://Art/FireExtinguisherPlaceholder.png" id="1_ajyxv"]
 [ext_resource type="Script" uid="uid://uj84yxnkxybm" path="res://Scenes/screen_fire_ext.gd" id="1_gtwvf"]
+[ext_resource type="Texture2D" uid="uid://diuo43gj8x2yd" path="res://Art/FireExtinguisherIdle.png" id="2_gtwvf"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1ldhr"]
 
@@ -23,7 +23,7 @@ custom_maximum_size = Vector2(100, 210)
 layout_mode = 1
 offset_right = 526.0
 offset_bottom = 858.0
-texture = ExtResource("1_ajyxv")
+texture = ExtResource("2_gtwvf")
 
 [node name="Button" type="Button" parent="TextureRect" unique_id=1412012602]
 layout_mode = 1

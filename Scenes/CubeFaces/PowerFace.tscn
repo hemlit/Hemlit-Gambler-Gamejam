@@ -31,6 +31,14 @@ size = Vector2(0.05, 0.5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_ki88q"]
 size = Vector3(0.05, 0.2, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_28mye"]
+albedo_color = Color(0, 0, 0, 1)
+metallic_specular = 0.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_j6h6o"]
+material = SubResource("StandardMaterial3D_28mye")
+size = Vector2(2.695, 0.18)
+
 [node name="PowerFace" type="Node3D" unique_id=1620911757]
 script = ExtResource("1_sfxew")
 
@@ -64,7 +72,11 @@ mesh = SubResource("PlaneMesh_mjbke")
 shape = SubResource("BoxShape3D_ki88q")
 
 [node name="Slider" parent="." unique_id=1922829908 instance=ExtResource("2_i5im8")]
-transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0.506)
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0.31041202, 0.67496794)
+
+[node name="Plane" type="MeshInstance3D" parent="." unique_id=1507855854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30372572, 0.67348385)
+mesh = SubResource("PlaneMesh_j6h6o")
 
 [connection signal="area_entered" from="Marker/Area3D" to="." method="_on_area_3d_area_entered"]
 [connection signal="area_exited" from="Marker/Area3D" to="." method="_on_area_3d_area_exited"]

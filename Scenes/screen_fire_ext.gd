@@ -6,9 +6,20 @@ var size_y: float
 var game_manager: GameManager
 
 var velocity: Vector2
+
 @onready var texture = $TextureRect
+@onready var timed_out_stream = $TimedOutSound
+
+const time_to_pickup = 11
 
 func _ready() -> void:
+	var timer = Timer.new()
+	timer.one_shot = true
+	timer.timeout.connect(timed_out)
+	timer.wait_time = time_to_pickup
+	add_child(timer)
+	timer.start()
+	
 	assert(game_manager != null, "Cannot instantiate fire ext without game_manager")
 	position = 0.5 * get_viewport_rect().size
 	size_x = texture.size.x
@@ -33,3 +44,8 @@ func _physics_process(delta: float) -> void:
 func _on_button_pressed() -> void:
 	game_manager.fire_ext_picked_up()
 	queue_free()
+	
+func timed_out() -> void:
+	game_manager.play_fire_ext_pop_sound()
+	queue_free()
+	

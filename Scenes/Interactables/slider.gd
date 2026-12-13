@@ -20,7 +20,7 @@ func _on_knob_input_event(camera: Node, event: InputEvent, event_position: Vecto
 	
 	
 func _unhandled_input(event: InputEvent) -> void:
-	if active and event is InputEventMouseMotion:
+	if active and event is InputEventMouseMotion and Input.is_action_pressed("interact"):
 		print(event.velocity.x)
 		position_marker.position.x += event.velocity.x / VELOCITY_EASE
 		position_marker.position.x = clampf(position_marker.position.x, -max_x_offset/2, max_x_offset/2)

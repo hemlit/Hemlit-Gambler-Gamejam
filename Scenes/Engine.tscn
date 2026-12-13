@@ -2,11 +2,26 @@
 
 [ext_resource type="Script" uid="uid://de4ilvupjxp1u" path="res://Scripts/Engine.gd" id="1_sutch"]
 [ext_resource type="PackedScene" uid="uid://d1duj8f10o3eg" path="res://Scenes/CubeFaces/MoleFace.tscn" id="2_lj1rd"]
+[ext_resource type="Texture2D" uid="uid://dlkvhob1fk2hs" path="res://Art/EasterEggs/OminousCube.png" id="2_mel5p"]
+[ext_resource type="PackedScene" uid="uid://cnctg6r3q2yw7" path="res://Art/Models/cube.glb" id="2_uh4uw"]
+[ext_resource type="Script" uid="uid://bo86vywoidndj" path="res://Scenes/mesh_instance_reset_button.gd" id="2_vlc3s"]
+[ext_resource type="Texture2D" uid="uid://xxk66t7br4dd" path="res://Art/EasterEggs/MusicBy.png" id="2_xir5k"]
 [ext_resource type="PackedScene" uid="uid://6e8aiv1pyl52" path="res://Scenes/CubeFaces/PlinkoFace.tscn" id="2_yaf7i"]
 [ext_resource type="PackedScene" uid="uid://bbrq1lcbvp4lc" path="res://Scenes/CubeFaces/PowerFace.tscn" id="3_3vv58"]
+[ext_resource type="Texture2D" uid="uid://0v3jr82d43w" path="res://Art/runreset.png" id="3_mel5p"]
+[ext_resource type="Texture2D" uid="uid://bn168cxm820l8" path="res://Art/EasterEggs/PokerFace.png" id="4_3i2ip"]
 [ext_resource type="PackedScene" uid="uid://gpblykb3drdh" path="res://Scenes/Interactables/Led.tscn" id="4_4dnpw"]
 [ext_resource type="PackedScene" uid="uid://w3y6tub2tmcb" path="res://Scenes/CubeFaces/CrankFace.tscn" id="5_2xonk"]
+[ext_resource type="Texture2D" uid="uid://wfekb2grenj1" path="res://Art/EasterEggs/TimeWaster.png" id="5_r4klq"]
+[ext_resource type="AudioStream" uid="uid://b106am4m621hq" path="res://Audio/crank.mp3" id="7_2e3hn"]
 [ext_resource type="PackedScene" uid="uid://e72t2ywww1br" path="res://Scenes/CubeFaces/NumberFace.tscn" id="7_ng1og"]
+[ext_resource type="Texture2D" uid="uid://dflmdif8xr665" path="res://Art/instructions_radio.png" id="16_7luyh"]
+[ext_resource type="Texture2D" uid="uid://cmyx4rqgs0mua" path="res://Art/instructions_shapes_mini.png" id="17_mmagb"]
+[ext_resource type="Texture2D" uid="uid://cicnf4kpmtq3y" path="res://Art/instructions_plinko.png" id="18_3qhim"]
+[ext_resource type="Texture2D" uid="uid://dykr1heg4groy" path="res://Art/instructions_whack_mini.png" id="18_7luyh"]
+[ext_resource type="Texture2D" uid="uid://qba3fpy0qmbu" path="res://Art/instructions_radio_big.png" id="18_odbwi"]
+[ext_resource type="Texture2D" uid="uid://dp45ptj33y7si" path="res://Art/instructions_plinko_mini.png" id="19_mmagb"]
+[ext_resource type="Texture2D" uid="uid://b7xtjml6rm7xj" path="res://Art/instructions_whack.png" id="19_odbwi"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4dnpw"]
 albedo_color = Color(0.87206584, 0.8343106, 0.6638617, 1)
@@ -20,10 +35,27 @@ size = Vector3(2, 2, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mjbke"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_uh4uw"]
+size = Vector3(0.25183105, 0.15209961, 0.06427002)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uh4uw"]
+albedo_color = Color(0.7075165, 0.4626171, 0.22692037, 1)
+emission_enabled = true
+emission = Color(0.70715845, 0.38224503, 0.00024065375, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_uh4uw"]
+size = Vector3(0.23339844, 0.12524414, 0.044921875)
+
 [node name="Engine" type="Node3D" unique_id=1658281700]
 script = ExtResource("1_sutch")
+easter_egg_textures = Array[Texture2D]([ExtResource("2_xir5k"), ExtResource("2_mel5p"), ExtResource("4_3i2ip"), ExtResource("5_r4klq")])
+
+[node name="cube" parent="." unique_id=1512373045 instance=ExtResource("2_uh4uw")]
+transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-08, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=637738588]
+visible = false
 material_override = SubResource("StandardMaterial3D_4dnpw")
 mesh = SubResource("BoxMesh_ki88q")
 
@@ -90,36 +122,36 @@ gizmo_extents = 0.16
 [node name="Faces" type="Node3D" parent="." unique_id=3888091]
 
 [node name="MoleFace" parent="Faces" unique_id=1787958213 node_paths=PackedStringArray("leds") instance=ExtResource("2_lj1rd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30043092, 0.49951065, -0.22962451)
-leds = [NodePath("Led"), NodePath("Led2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30043092, 0.4805711, -0.28042334)
+leds = [NodePath("LedWhack"), NodePath("LedWhackMini")]
 
-[node name="Led" parent="Faces/MoleFace" unique_id=141096851 instance=ExtResource("4_4dnpw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0065438747, 0.019559383, -0.1715661)
+[node name="LedWhack" parent="Faces/MoleFace" unique_id=141096851 instance=ExtResource("4_4dnpw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30436838, 0.034250855, -0.13291985)
 
-[node name="Led2" parent="Faces/MoleFace" unique_id=1182016720 instance=ExtResource("4_4dnpw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.023941636, -0.4701466, 0.76262134)
+[node name="LedWhackMini" parent="Faces/MoleFace" unique_id=1182016720 instance=ExtResource("4_4dnpw")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.24202845, -0.12874666, 0.7909528)
 
 [node name="PlinkoFace" parent="Faces" unique_id=1725515946 node_paths=PackedStringArray("leds", "engine_instance") instance=ExtResource("2_yaf7i")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.51883054, -0.14555106, 0.24441504)
-leds = [NodePath("Led"), NodePath("Led2")]
+leds = [NodePath("LedPlinkoMini"), NodePath("LedPlinko")]
 engine_instance = NodePath("../..")
 
-[node name="Led" parent="Faces/PlinkoFace" unique_id=1128106347 instance=ExtResource("4_4dnpw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2804372, 0.4944082, -0.83750045)
+[node name="LedPlinkoMini" parent="Faces/PlinkoFace" unique_id=1987056220 instance=ExtResource("4_4dnpw")]
+transform = Transform3D(4.371138e-08, -1, 0, 1, 4.371138e-08, -1.509958e-07, 1.509958e-07, 7.1054274e-15, 1, -0.26365617, 0.2399356, -0.578768)
 
-[node name="Led2" parent="Faces/PlinkoFace" unique_id=511616192 instance=ExtResource("4_4dnpw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5639615e-05, 0.5489003, -0.0062476993)
+[node name="LedPlinko" parent="Faces/PlinkoFace" unique_id=511616192 instance=ExtResource("4_4dnpw")]
+transform = Transform3D(1, -4.371139e-08, 4.371139e-08, 4.371139e-08, -4.371139e-08, -1, 4.371139e-08, 1, -4.3711385e-08, -6.5639615e-05, 0.5411286, -0.0062476993)
 
 [node name="PowerFace" parent="Faces" unique_id=1620911757 node_paths=PackedStringArray("leds", "engine_instance") instance=ExtResource("3_3vv58")]
-transform = Transform3D(1.509958e-08, -0.2, 8.742278e-09, 0, -8.742278e-09, -0.2, 0.2, 1.509958e-08, -6.6002364e-16, -0.50456727, 0.1841986, 0.0059836805)
-leds = [NodePath("Led"), NodePath("Led2")]
+transform = Transform3D(1.509958e-08, -0.2, 8.742278e-09, 0, -8.742278e-09, -0.2, 0.2, 1.509958e-08, -6.6002364e-16, -0.45646295, 0.1683108, 0.0059836805)
+leds = [NodePath("LedRadio"), NodePath("LedRadioMini")]
 engine_instance = NodePath("../..")
 
-[node name="Led" parent="Faces/PowerFace" unique_id=1818640394 instance=ExtResource("4_4dnpw")]
-transform = Transform3D(-5, 2.3293406e-20, 1.5893254e-07, -1.5893254e-07, -2.1855693e-07, -5, 6.947162e-15, -5, 2.1855693e-07, 1.5374265, 0.108317375, -0.32083684)
+[node name="LedRadioMini" parent="Faces/PowerFace" unique_id=1128106347 instance=ExtResource("4_4dnpw")]
+transform = Transform3D(2.1855695e-07, 5, 1.5893255e-07, -2.1855693e-07, 1.5893256e-07, -5, -5, 2.1855695e-07, 2.1855693e-07, 2.4921567, -0.476645, -0.93069065)
 
-[node name="Led2" parent="Faces/PowerFace" unique_id=1949298137 instance=ExtResource("4_4dnpw")]
-transform = Transform3D(-5, 3.3881318e-20, 1.5893254e-07, -1.5893254e-07, -2.1855693e-07, -5, 6.947162e-15, -5, 2.1855693e-07, 2.650854, -0.9170457, -0.06527662)
+[node name="LedRadio" parent="Faces/PowerFace" unique_id=1818640394 instance=ExtResource("4_4dnpw")]
+transform = Transform3D(-4.6609893, -1.8097513, -2.8284506e-07, -1.8097513, 4.6609893, -9.392547e-08, 2.976639e-07, 1.4818844e-08, -5, 1.8348607, 0.505111, -0.32083678)
 
 [node name="CrankFace" parent="Faces" unique_id=1085949793 node_paths=PackedStringArray("engine_instance", "fire_debuf_area") instance=ExtResource("5_2xonk")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.32145536, -0.0634121, 0.5052291)
@@ -135,15 +167,20 @@ input_ray_pickable = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Faces/CrankFace/FireDebuff" unique_id=168798864]
 shape = SubResource("BoxShape3D_ng1og")
 
+[node name="CrankSoundStream" type="AudioStreamPlayer3D" parent="Faces/CrankFace" unique_id=655064973]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.15177011, -0.12331408, 0.19944763)
+stream = ExtResource("7_2e3hn")
+volume_db = -22.0
+
 [node name="NumberFace" parent="Faces" unique_id=551622431 node_paths=PackedStringArray("leds") instance=ExtResource("7_ng1og")]
-transform = Transform3D(-0.5, -7.54979e-08, 0, 7.54979e-08, -0.5, 0, 0, 0, 0.5, 0, -0.51185536, 0)
-leds = [NodePath("Led3"), NodePath("Led4")]
+transform = Transform3D(-0.5, -7.54979e-08, 0, 7.54979e-08, -0.5, 0, 0, 0, 0.5, 0, -0.54198825, 0)
+leds = [NodePath("LedShapesMini"), NodePath("LedShapes")]
 
-[node name="Led3" parent="Faces/NumberFace" unique_id=1372816796 instance=ExtResource("4_4dnpw")]
-transform = Transform3D(8.7422784e-08, 3.019916e-07, -2, 1.3200473e-14, -2, -3.019916e-07, -2, 1.1011428e-20, -8.7422784e-08, -0.7178912, 0.036563158, -0.7136131)
+[node name="LedShapesMini" parent="Faces/NumberFace" unique_id=1949298137 instance=ExtResource("4_4dnpw")]
+transform = Transform3D(3.0199158e-07, -1.5099586e-07, -2, -2, 2.622683e-07, -3.019916e-07, 2.6226832e-07, 2, -1.5099582e-07, 0.71628076, -1.2653438, 1.0147977)
 
-[node name="Led4" parent="Faces/NumberFace" unique_id=1987056220 instance=ExtResource("4_4dnpw")]
-transform = Transform3D(8.7422784e-08, 3.019916e-07, -2, 1.3200473e-14, -2, -3.019916e-07, -2, 1.1011428e-20, -8.7422784e-08, 0.6524847, -0.7412666, 1.0836642)
+[node name="LedShapes" parent="Faces/NumberFace" unique_id=1372816796 instance=ExtResource("4_4dnpw")]
+transform = Transform3D(8.742276e-08, -1.7484557e-07, 2, 1.7484555e-07, 2, 1.7484555e-07, -2, 1.7484554e-07, 8.742278e-08, -0.7178912, -0.075066924, 0.75869644)
 
 [node name="Area3D" type="Area3D" parent="." unique_id=820895115]
 
@@ -159,3 +196,72 @@ transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
 shape = SubResource("BoxShape3D_mjbke")
 
 [node name="FireSpawner" type="Node3D" parent="." unique_id=1984489334]
+
+[node name="Backface" type="Node3D" parent="." unique_id=846194835]
+
+[node name="ResetButton" type="Area3D" parent="Backface" unique_id=1421528940]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Backface/ResetButton" unique_id=1532055254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29925594, -0.34649324, -0.558548)
+shape = SubResource("BoxShape3D_uh4uw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Backface/ResetButton" unique_id=856198337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3035245, -0.36112648, -0.51790345)
+material_override = SubResource("StandardMaterial3D_uh4uw")
+mesh = SubResource("BoxMesh_uh4uw")
+script = ExtResource("2_vlc3s")
+
+[node name="Label3D" type="Label3D" parent="Backface/ResetButton/MeshInstance3D" unique_id=1285616876]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -0.024429023)
+pixel_size = 0.001
+modulate = Color(0, 0, 0, 1)
+text = "RESET"
+font_size = 64
+
+[node name="Sprite3D" type="Sprite3D" parent="Backface/ResetButton" unique_id=630837399]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.13345, -0.3534088, -0.5139677)
+pixel_size = 0.001
+texture = ExtResource("3_mel5p")
+
+[node name="EasterEggSprite" type="Sprite3D" parent="Backface" unique_id=1445153200]
+transform = Transform3D(-0.07, 0, 6.119594e-09, 0, 0.07, 0, -6.119594e-09, 0, -0.07, 0, 0.07665692, -0.50130296)
+
+[node name="Decorations" type="Node3D" parent="." unique_id=1120448372]
+
+[node name="Sprite3D" type="Sprite3D" parent="Decorations" unique_id=1857558778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22453654, 0.3533134, 0.5098006)
+pixel_size = 0.0012
+texture = ExtResource("16_7luyh")
+
+[node name="Sprite3D2" type="Sprite3D" parent="Decorations" unique_id=1999891659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2156628, 0.09901637, 0.5098006)
+pixel_size = 0.0012
+texture = ExtResource("17_mmagb")
+
+[node name="Sprite3D6" type="Sprite3D" parent="Decorations" unique_id=1333895822]
+transform = Transform3D(2.966199e-08, -0.09692981, -0.99529123, 2.8887335e-09, 0.99529123, -0.09692981, 1, 0, 2.9802322e-08, -0.5154207, -0.16050804, 0.0047054887)
+pixel_size = 0.0012
+texture = ExtResource("18_odbwi")
+
+[node name="Sprite3D3" type="Sprite3D" parent="Decorations" unique_id=1131230677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10745546, 0.3533134, 0.5098006)
+pixel_size = 0.0013
+texture = ExtResource("18_7luyh")
+
+[node name="Sprite3D7" type="Sprite3D" parent="Decorations" unique_id=372351826]
+transform = Transform3D(0.99828696, -0.0565162, 0.015143468, 0.00737061, 0.37822855, 0.9256831, -0.058043774, -0.92398554, 0.3779971, 0.21221584, 0.51849365, -0.41018522)
+pixel_size = 0.001
+texture = ExtResource("19_odbwi")
+
+[node name="Sprite3D5" type="Sprite3D" parent="Decorations" unique_id=188773496]
+transform = Transform3D(-0.0626459, 0.32825485, 0.9425096, -0.04245996, 0.9426331, -0.33112004, -0.99713206, -0.060762167, -0.045114443, 0.574171, 0.325561, 0.26487756)
+pixel_size = 0.001
+texture = ExtResource("18_3qhim")
+
+[node name="Sprite3D4" type="Sprite3D" parent="Decorations" unique_id=349531026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12363675, 0.09901637, 0.5098006)
+pixel_size = 0.0012
+texture = ExtResource("19_mmagb")
+
+[connection signal="input_event" from="Backface/ResetButton" to="." method="_on_reset_button_input_event"]
+[connection signal="input_event" from="Backface/ResetButton" to="Backface/ResetButton/MeshInstance3D" method="_on_reset_button_input_event"]

@@ -10,6 +10,7 @@ class_name OperatorHand
 @onready var animation_player = $AnimationPlayer
 @onready var fire_ext_sound_player = $Hand/FireExtSound
 @onready var fire_ext_sprite = $Hand/FireExtSprite
+@onready var drop_sound_stream_player = $DropSound
 
 
 @export var smoke_left: Sprite2D
@@ -55,6 +56,7 @@ func _process(delta: float) -> void:
 
 func push_event_animation() -> void:
 	if current_hand_state == HandState.FREE:
+		audio_player.pitch_scale = randf_range(0.9, 1.1)
 		audio_player.play()
 		animation_player.stop(true)
 		animation_player.play("hit")
@@ -68,6 +70,8 @@ func set_state_fire_ext() -> void:
 	
 	
 func set_state_free() -> void:
+	if current_hand_state == HandState.EXTINGUISHER:
+		drop_sound_stream_player.play()
 	current_hand_state = HandState.FREE
 	smoke_left.modulate.a = 0
 	smoke_right.modulate.a = 0

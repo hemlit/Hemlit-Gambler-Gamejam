@@ -32,7 +32,7 @@ stream_6/volume = -60.0
 stream_7/stream = ExtResource("10_05iyr")
 stream_7/volume = -60.0
 stream_8/stream = ExtResource("11_n5edn")
-stream_8/volume = 0.0
+stream_8/volume = -60.0
 stream_9/stream = ExtResource("12_3luj1")
 stream_9/volume = -60.0
 

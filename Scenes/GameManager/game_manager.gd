@@ -80,3 +80,8 @@ func fire_ext_picked_up() -> void:
 func burn_trying_to_crank() -> void:
 	gameplay_scn_instance.overheat_animation()
 	
+func play_fire_ext_pop_sound() -> void:
+	gameplay_scn_instance.play_fire_ext_pop_sound()
+	
+func finish_forcefully() -> void:
+	gameplay_scn_instance._on_time_finish()

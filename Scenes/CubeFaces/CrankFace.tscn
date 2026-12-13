@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cvpnexvrq3540" path="res://Scenes/CubeFaces/crank_face.gd" id="1_1e50o"]
 [ext_resource type="Script" uid="uid://dm7w073683k4g" path="res://Scenes/CubeFaces/crank.gd" id="1_3sl1e"]
+[ext_resource type="PackedScene" uid="uid://cfm52cvj8f8ba" path="res://Art/Models/lever.glb" id="3_gtlol"]
+[ext_resource type="AudioStream" uid="uid://cbvod825jdr8o" path="res://Audio/crankfail.mp3" id="3_sxqau"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ki88q"]
 size = Vector3(0.37304688, 0.39648438, 1.2556152)
@@ -13,16 +15,28 @@ emission = Color(0.9, 0.5412, 0.07199998, 1)
 
 [sub_resource type="QuadMesh" id="QuadMesh_ki88q"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cx22j"]
+albedo_color = Color(0.5737761, 0.25422353, 0.22376466, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mfr6x"]
+material = SubResource("StandardMaterial3D_cx22j")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.20800781
+
 [node name="CrankFace" type="Node3D" unique_id=1085949793]
 script = ExtResource("1_1e50o")
 
 [node name="Crank" type="Node3D" parent="." unique_id=1202741448]
-transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 0.055462614, 0.1509049)
+transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 0.17374049, 0.104212314)
 script = ExtResource("1_3sl1e")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Crank" unique_id=1571423114]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4063115)
-size = Vector3(0.25683594, 0.26464844, 1)
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Crank" unique_id=585013388]
+stream = ExtResource("3_sxqau")
+volume_db = -7.0
+
+[node name="lever" parent="Crank" unique_id=1330301761 instance=ExtResource("3_gtlol")]
+transform = Transform3D(0.5, 0, 0, 0, -0.038551643, -0.49851155, 0, 0.49851155, -0.038551643, 0, -0.002021432, 0.39439458)
 
 [node name="Area3D" type="Area3D" parent="Crank" unique_id=1076285059]
 
@@ -31,16 +45,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4613037)
 shape = SubResource("BoxShape3D_ki88q")
 
 [node name="Screen" type="MeshInstance3D" parent="." unique_id=866366829]
-transform = Transform3D(1, 0, 0, 0, 0.4078943, 0, 0, 0, 1, -0.66316307, -0.6153735, 0)
+transform = Transform3D(1, 0, 0, 0, 0.4078943, 0, 0, 0, 1, -0.66316307, -0.45968395, -0.03184265)
 material_override = SubResource("StandardMaterial3D_1e50o")
 mesh = SubResource("QuadMesh_ki88q")
 
 [node name="DisplayText" type="Label3D" parent="Screen" unique_id=1290924194]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0.010082244)
-modulate = Color(0.9862916, 0.9536471, 0.9346012, 1)
-outline_modulate = Color(1, 0.24519211, 0.38224223, 1)
+modulate = Color(0, 0, 0, 1)
 text = "0"
 font_size = 128
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=616484827]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_mfr6x")
 
 [connection signal="crank" from="Crank" to="." method="_on_crank_crank"]
 [connection signal="input_event" from="Crank/Area3D" to="Crank" method="_on_area_3d_input_event"]
